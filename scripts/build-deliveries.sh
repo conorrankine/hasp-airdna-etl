@@ -1,9 +1,8 @@
 #!/usr/bin/env bash
 
-# Build bronze- and silver-tier tables for the specified data delivery months
-# in supplied order, stopping at the first failed build. Requires the
-# environment variables `AIRDNA_DATA_ROOT`, `AIRDNA_DATABASE_PATH` and
-# `AIRDNA_HASH_SALT` to be set.
+# Build and validate bronze- and silver-tier tables for the specified data
+# delivery months in supplied order, stopping at the first failed build.
+# Requires `AIRDNA_DATA_ROOT`, `AIRDNA_DATABASE_PATH` and `AIRDNA_HASH_SALT`.
 
 set -euo pipefail
 
@@ -24,7 +23,7 @@ mkdir -p -- "$(dirname -- "$AIRDNA_DATABASE_PATH")"
 
 for delivery_month in "$@"; do
     uv run \
-        --project "$project_root" dbt run \
+        --project "$project_root" dbt build \
         --project-dir "$project_root/dbt" \
         --profiles-dir "$project_root/dbt" \
         --select path:models/bronze path:models/silver \
