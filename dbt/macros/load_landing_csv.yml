@@ -1,0 +1,16 @@
+version: 2
+
+macros:
+  - name: load_landing_csv
+    description: >-
+      Return a DuckDB `read_csv()` expression for the gzipped CSV (.csv.gz)
+      files supplied in AirDNA data deliveries with headers, double-quoted
+      fields ('"'), and doubled-quote escapes ('""'). Reads source fields as
+      VARCHAR and includes the filename as `filename`. Hive partition
+      inference is disabled.
+    arguments:
+      - name: location
+        type: string
+        description: >-
+          SQL expression for the input path or filename pattern; e.g., a
+          quoted path from a landing source reference.

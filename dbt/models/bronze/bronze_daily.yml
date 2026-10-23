@@ -1,0 +1,17 @@
+version: 2
+
+models:
+  - name: bronze_daily
+    description: >-
+      As-received daily resolution property performance data (PPD) with
+      source fields as VARCHAR, empty fields as NULL, and bronze-tier metadata
+      appended.
+    columns:
+      - name: _airdna_source_file
+        description: Original data source filename.
+      - name: _airdna_drop_month
+        description: Original data delivery month [YYYY-MM].
+      - name: _airdna_bronze_run_id
+        description: dbt invocation identifier for the bronze tier build.
+      - name: _airdna_bronze_ingested_at
+        description: dbt invocation start timestamp for the bronze tier build.

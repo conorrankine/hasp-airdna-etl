@@ -1,0 +1,38 @@
+version: 2
+
+sources:
+  - name: landing
+    description: >-
+      As-received gzipped CSV (.csv.gz) data deliveries from AirDNA.
+    config:
+      meta:
+        external_location: >-
+          '{{ env_var("AIRDNA_DATA_ROOT").rstrip("/") ~
+          "/landing" ~
+          "/drop_month=" ~ var("delivery_month", "") ~
+          "/{filename_pattern}" }}'
+    tables:
+      - name: properties
+        description: >-
+          As-received property information.
+        config:
+          meta:
+            filename_pattern: "*property_file*.csv.gz"
+      - name: daily
+        description: >-
+          As-received daily resolution property performance data (PPD).
+        config:
+          meta:
+            filename_pattern: "*property_day_file*.csv.gz"
+      - name: monthly
+        description: >-
+          As-received monthly resolution property performance data (PPD).
+        config:
+          meta:
+            filename_pattern: "*monthly_file*.csv.gz"
+      - name: review-text
+        description: >-
+          As-received review text and metrics.
+        config:
+          meta:
+            filename_pattern: "*review_file*.csv.gz"
