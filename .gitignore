@@ -6,6 +6,11 @@ dist/
 wheels/
 *.egg-info
 
+# dbt-generated files
+dbt/target/
+dbt/logs/
+dbt/dbt_packages/
+
 # Agent config files
 AGENTS.md
 

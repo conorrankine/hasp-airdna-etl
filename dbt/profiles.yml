@@ -1,0 +1,15 @@
+airdna_etl:
+  target: local
+  outputs:
+    local:
+      type: duckdb
+      path: '{{ env_var("AIRDNA_DATABASE_PATH") }}'
+      schema: airdna
+      threads: 1
+      config_options:
+        temp_directory: '{{ env_var("AIRDNA_DATABASE_PATH") }}.tmp'
+      settings:
+        memory_limit: '{{ env_var("AIRDNA_MEMORY_LIMIT", "8GB") }}'
+        max_temp_directory_size: '32GB'
+        preserve_insertion_order: false
+        threads: 4
