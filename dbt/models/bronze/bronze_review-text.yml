@@ -7,11 +7,34 @@ models:
       names, source values as VARCHAR, empty fields as NULL, and bronze-tier
       metadata appended.
     columns:
+      - name: review_id
+        description: Original review identifier.
+        data_tests:
+          - not_null
+          - not_blank
+      - name: airbnb_property_id
+        description: Original Airbnb property identifier.
+        data_tests:
+          - not_null
+          - not_blank
+      - name: review_date
+        description: Review date before type conversion.
+        data_tests:
+          - not_null
+          - not_blank
       - name: _airdna_source_file
         description: Original data source filename.
+        data_tests:
+          - not_null
       - name: _airdna_drop_month
         description: Original data delivery month [YYYY-MM].
+        data_tests:
+          - not_null
       - name: _airdna_bronze_run_id
         description: dbt invocation identifier for the bronze tier build.
+        data_tests:
+          - not_null
       - name: _airdna_bronze_ingested_at
         description: dbt invocation start timestamp for the bronze tier build.
+        data_tests:
+          - not_null

@@ -1,0 +1,7 @@
+version: 2
+
+macros:
+  - name: test_not_blank
+    description: >-
+      Return rows containing either an empty ("") or whitespace-only (e.g.,
+      "    ") string in the selected column.
