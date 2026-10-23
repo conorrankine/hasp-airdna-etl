@@ -7,5 +7,18 @@ model-paths: [models]
 macro-paths: [macros]
 clean-targets: [target, dbt_packages]
 
+models:
+  airdna_etl:
+    bronze:
+      +schema: bronze
+      +materialized: incremental
+      +incremental_strategy: replace_delivery
+      +on_schema_change: append_new_columns
+      +pre-hook:
+        - sql: "{{ reject_full_refresh() }}"
+          transaction: false
+        - sql: "{{ validate_delivery_month() }}"
+          transaction: false
+
 flags:
   send_anonymous_usage_stats: false
