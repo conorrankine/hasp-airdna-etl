@@ -1,0 +1,15 @@
+version: 2
+
+macros:
+  - name: hash_prefix
+    description: >-
+      Return a SQL string literal in `salt:namespace:` format using the
+      `AIRDNA_HASH_SALT` environment variable as the salt. Defaults to an
+      empty salt if the environment variable is unset; salt validation
+      is handled separately by the `validate_hash_salt_set` macro.
+    arguments:
+      - name: namespace
+        type: string
+        description: >-
+          Identifier namespace used to distinguish hashes; e.g., `property_id`,
+          `review_id`, etc.

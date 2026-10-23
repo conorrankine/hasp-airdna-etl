@@ -1,0 +1,7 @@
+version: 2
+
+macros:
+  - name: validate_hash_salt_set
+    description: >-
+      Validate that the `AIRDNA_HASH_SALT` environment variable is set and
+      nonempty; raises a compiler error on failure.
