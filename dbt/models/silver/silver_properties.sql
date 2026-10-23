@@ -3,129 +3,129 @@
 
 SELECT
   MD5(
-    {{ hash_prefix('property_id') }} || NULLIF(TRIM("Property ID"), '')
+    {{ hash_prefix('property_id') }} || NULLIF(TRIM(property_id), '')
   ) AS property_id,
   MD5(
     {{ hash_prefix('host_id') }} || COALESCE(
-      'abnb_' || NULLIF(TRIM("Airbnb Host ID"), ''),
-      'vrbo_' || NULLIF(TRIM("VRBO Host ID"), '')
+      'abnb_' || NULLIF(TRIM(airbnb_host_id), ''),
+      'vrbo_' || NULLIF(TRIM(vrbo_host_id), '')
     )
   ) AS host_id,
-  CAST(NULLIF(TRIM("Created Date"), '') AS DATE)
+  CAST(NULLIF(TRIM(created_date), '') AS DATE)
     AS created_date,
-  CAST(NULLIF(TRIM("Last Scraped Date"), '') AS DATE)
+  CAST(NULLIF(TRIM(last_scraped_date), '') AS DATE)
     AS last_scraped_date,
-  CAST(NULLIF(TRIM("Last Calendar Update"), '') AS DATE)
+  CAST(NULLIF(TRIM(last_calendar_update), '') AS DATE)
     AS last_calendar_update,
-  NULLIF(TRIM("Listing Title"), '') :: VARCHAR
+  NULLIF(TRIM(listing_title), '') :: VARCHAR
     AS listing_title,
-  NULLIF(TRIM("Listing Type"), '') :: VARCHAR
+  NULLIF(TRIM(listing_type), '') :: VARCHAR
     AS listing_type,
-  NULLIF(TRIM("Property Type"), '') :: VARCHAR
+  NULLIF(TRIM(property_type), '') :: VARCHAR
     AS property_type,
-  NULLIF(TRIM("Real Estate Property Type"), '') :: VARCHAR
+  NULLIF(TRIM(real_estate_property_type), '') :: VARCHAR
     AS real_estate_property_type,
-  NULLIF(TRIM("Host Type"), '') :: VARCHAR
+  NULLIF(TRIM(host_type), '') :: VARCHAR
     AS host_type,
-  NULLIF(TRIM("Country"), '') :: VARCHAR
+  NULLIF(TRIM(country), '') :: VARCHAR
     AS country,
-  NULLIF(TRIM("State"), '') :: VARCHAR
+  NULLIF(TRIM(state), '') :: VARCHAR
     AS state,
-  NULLIF(TRIM("City"), '') :: VARCHAR
+  NULLIF(TRIM(city), '') :: VARCHAR
     AS city,
-  NULLIF(TRIM("Postal Code"), '') :: VARCHAR
+  NULLIF(TRIM(postal_code), '') :: VARCHAR
     AS postcode,
-  NULLIF(TRIM("Neighborhood"), '') :: VARCHAR
+  NULLIF(TRIM(neighborhood), '') :: VARCHAR
     AS neighborhood,
-  CAST(NULLIF(TRIM("Latitude"), '') AS DOUBLE)
+  CAST(NULLIF(TRIM(latitude), '') AS DOUBLE)
     AS latitude,
-  CAST(NULLIF(TRIM("Longitude"), '') AS DOUBLE)
+  CAST(NULLIF(TRIM(longitude), '') AS DOUBLE)
     AS longitude,
-  CAST(NULLIF(TRIM("Exact Location"), '') AS BOOLEAN)
+  CAST(NULLIF(TRIM(exact_location), '') AS BOOLEAN)
     AS exact_location,
-  NULLIF(TRIM("Location Type"), '') :: VARCHAR
+  NULLIF(TRIM(location_type), '') :: VARCHAR
     AS location_type,
-  NULLIF(TRIM("Price Tier"), '') :: VARCHAR
+  NULLIF(TRIM(price_tier), '') :: VARCHAR
     AS price_tier,
-  CAST(NULLIF(TRIM("Bedrooms"), '') AS INTEGER)
+  CAST(NULLIF(TRIM(bedrooms), '') AS INTEGER)
     AS bedrooms,
-  CAST(NULLIF(TRIM("Bathrooms"), '') AS DOUBLE)
+  CAST(NULLIF(TRIM(bathrooms), '') AS DOUBLE)
     AS bathrooms,
-  CAST(NULLIF(TRIM("Max Guests"), '') AS INTEGER)
+  CAST(NULLIF(TRIM(max_guests), '') AS INTEGER)
     AS max_guests,
-  CAST(NULLIF(TRIM("Minimum Stay"), '') AS INTEGER)
+  CAST(NULLIF(TRIM(minimum_stay), '') AS INTEGER)
     AS min_stay,
-  NULLIF(TRIM("Cancellation Policy"), '') :: VARCHAR
+  NULLIF(TRIM(cancellation_policy), '') :: VARCHAR
     AS cancellation_policy,
-  CAST(NULLIF(TRIM("Response Rate"), '') AS INTEGER)
+  CAST(NULLIF(TRIM(response_rate), '') AS INTEGER)
     AS response_rate,
-  NULLIF(TRIM("Check in"), '') :: VARCHAR
+  NULLIF(TRIM(check_in), '') :: VARCHAR
     AS check_in,
-  NULLIF(TRIM("Check out"), '') :: VARCHAR
+  NULLIF(TRIM(check_out), '') :: VARCHAR
     AS check_out,
-  NULLIF(TRIM("Price Variability"), '') :: VARCHAR
+  NULLIF(TRIM(price_variability), '') :: VARCHAR
     AS price_variability,
-  CAST(NULLIF(TRIM("Weekly Discount"), '') AS DOUBLE)
+  CAST(NULLIF(TRIM(weekly_discount), '') AS DOUBLE)
     AS weekly_discount_pct,
-  CAST(NULLIF(TRIM("Monthly Discount"), '') AS DOUBLE)
+  CAST(NULLIF(TRIM(monthly_discount), '') AS DOUBLE)
     AS monthly_discount_pct,
-  CAST(NULLIF(TRIM("Host Fee PCT"), '') AS DOUBLE)
+  CAST(NULLIF(TRIM(host_fee_pct), '') AS DOUBLE)
     AS host_fee_pct,
-  CAST(NULLIF(TRIM("Revenue LTM (Native)"), '') AS DOUBLE)
+  CAST(NULLIF(TRIM(revenue_ltm_native), '') AS DOUBLE)
     AS revenue_ltm,
-  CAST(NULLIF(TRIM("Revenue Potential LTM (Native)"), '') AS DOUBLE)
+  CAST(NULLIF(TRIM(revenue_potential_ltm_native), '') AS DOUBLE)
     AS revenue_potential_ltm,
-  CAST(NULLIF(TRIM("ADR (Native)"), '') AS DOUBLE)
+  CAST(NULLIF(TRIM(adr_native), '') AS DOUBLE)
     AS average_daily_revenue_ltm,
-  CAST(NULLIF(TRIM("Occupancy Rate LTM"), '') AS DOUBLE)
+  CAST(NULLIF(TRIM(occupancy_rate_ltm), '') AS DOUBLE)
     AS occupancy_rate_ltm,
-  CAST(NULLIF(TRIM("Active Listing Nights LTM"), '') AS INTEGER)
+  CAST(NULLIF(TRIM(active_listing_nights_ltm), '') AS INTEGER)
     AS active_listing_nights_ltm,
-  CAST(NULLIF(TRIM("Number of Bookings LTM"), '') AS INTEGER)
+  CAST(NULLIF(TRIM(number_of_bookings_ltm), '') AS INTEGER)
     AS number_of_bookings_ltm,
-  CAST(NULLIF(TRIM("Number of Reviews"), '') AS INTEGER)
+  CAST(NULLIF(TRIM(number_of_reviews), '') AS INTEGER)
     AS number_of_reviews,
-  CAST(NULLIF(TRIM("Count Reservation Days LTM"), '') AS INTEGER)
+  CAST(NULLIF(TRIM(count_reservation_days_ltm), '') AS INTEGER)
     AS count_reservation_days_ltm,
-  CAST(NULLIF(TRIM("Count Available Days LTM"), '') AS INTEGER)
+  CAST(NULLIF(TRIM(count_available_days_ltm), '') AS INTEGER)
     AS count_available_days_ltm,
-  CAST(NULLIF(TRIM("Count Blocked Days LTM"), '') AS INTEGER)
+  CAST(NULLIF(TRIM(count_blocked_days_ltm), '') AS INTEGER)
     AS count_blocked_days_ltm,
-  CAST(NULLIF(TRIM("Number of Photos"), '') AS INTEGER)
+  CAST(NULLIF(TRIM(number_of_photos), '') AS INTEGER)
     AS number_of_photos,
-  CAST(NULLIF(TRIM("Instantbook"), '') AS BOOLEAN)
+  CAST(NULLIF(TRIM(instantbook), '') AS BOOLEAN)
     AS instantbook,
-  CAST(NULLIF(TRIM("Airbnb Superhost"), '') AS BOOLEAN)
+  CAST(NULLIF(TRIM(airbnb_superhost), '') AS BOOLEAN)
     AS superhost,
-  CAST(NULLIF(TRIM("Overall Rating"), '') AS INTEGER)
+  CAST(NULLIF(TRIM(overall_rating), '') AS INTEGER)
     AS overall_rating,
-  CAST(NULLIF(TRIM("Communication Rating"), '') AS INTEGER)
+  CAST(NULLIF(TRIM(communication_rating), '') AS INTEGER)
     AS communication_rating,
-  CAST(NULLIF(TRIM("Accuracy Rating"), '') AS INTEGER)
+  CAST(NULLIF(TRIM(accuracy_rating), '') AS INTEGER)
     AS accuracy_rating,
-  CAST(NULLIF(TRIM("Cleanliness Rating"), '') AS INTEGER)
+  CAST(NULLIF(TRIM(cleanliness_rating), '') AS INTEGER)
     AS cleanliness_rating,
-  CAST(NULLIF(TRIM("Checkin Rating"), '') AS INTEGER)
+  CAST(NULLIF(TRIM(checkin_rating), '') AS INTEGER)
     AS check_in_rating,
-  CAST(NULLIF(TRIM("Location Rating"), '') AS INTEGER)
+  CAST(NULLIF(TRIM(location_rating), '') AS INTEGER)
     AS location_rating,
-  CAST(NULLIF(TRIM("Value Rating"), '') AS INTEGER)
+  CAST(NULLIF(TRIM(value_rating), '') AS INTEGER)
     AS value_rating,
-  CAST(NULLIF(TRIM("Has Pool"), '') AS BOOLEAN)
+  CAST(NULLIF(TRIM(has_pool), '') AS BOOLEAN)
     AS has_pool,
-  CAST(NULLIF(TRIM("Has Hot Tub"), '') AS BOOLEAN)
+  CAST(NULLIF(TRIM(has_hot_tub), '') AS BOOLEAN)
     AS has_hot_tub,
-  CAST(NULLIF(TRIM("Has Air Con"), '') AS BOOLEAN)
+  CAST(NULLIF(TRIM(has_air_con), '') AS BOOLEAN)
     AS has_aircon,
-  CAST(NULLIF(TRIM("Has Gym"), '') AS BOOLEAN)
+  CAST(NULLIF(TRIM(has_gym), '') AS BOOLEAN)
     AS has_gym,
-  CAST(NULLIF(TRIM("Has Kitchen"), '') AS BOOLEAN)
+  CAST(NULLIF(TRIM(has_kitchen), '') AS BOOLEAN)
     AS has_kitchen,
-  CAST(NULLIF(TRIM("Has Parking"), '') AS BOOLEAN)
+  CAST(NULLIF(TRIM(has_parking), '') AS BOOLEAN)
     AS has_parking,
-  CAST(NULLIF(TRIM("Pets Allowed"), '') AS BOOLEAN)
+  CAST(NULLIF(TRIM(pets_allowed), '') AS BOOLEAN)
     AS pets_allowed,
-  NULLIF(TRIM("Amenities"), '') :: VARCHAR
+  NULLIF(TRIM(amenities), '') :: VARCHAR
     AS amenities,
   _airdna_source_file,
   _airdna_drop_month,

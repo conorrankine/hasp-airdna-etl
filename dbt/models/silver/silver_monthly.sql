@@ -3,31 +3,31 @@
 
 SELECT
   MD5(
-    {{ hash_prefix('property_id') }} || NULLIF(TRIM("Property ID"), '')
+    {{ hash_prefix('property_id') }} || NULLIF(TRIM(property_id), '')
   ) AS property_id,
-  CAST(NULLIF(TRIM("Reporting Month"), '') AS DATE)
+  CAST(NULLIF(TRIM(reporting_month), '') AS DATE)
     AS reporting_month,
-  CAST(NULLIF(TRIM("Active"), '') AS BOOLEAN)
+  CAST(NULLIF(TRIM(active), '') AS BOOLEAN)
     AS active,
-  CAST(NULLIF(TRIM("Revenue (Native)"), '') AS DOUBLE)
+  CAST(NULLIF(TRIM(revenue_native), '') AS DOUBLE)
     AS revenue,
-  CAST(NULLIF(TRIM("Revenue Potential (Native)"), '') AS DOUBLE)
+  CAST(NULLIF(TRIM(revenue_potential_native), '') AS DOUBLE)
     AS revenue_potential,
-  CAST(NULLIF(TRIM("ADR (Native)"), '') AS DOUBLE)
+  CAST(NULLIF(TRIM(adr_native), '') AS DOUBLE)
     AS average_daily_revenue,
-  CAST(NULLIF(TRIM("Cleaning Fee Total (Native)"), '') AS DOUBLE)
+  CAST(NULLIF(TRIM(cleaning_fee_total_native), '') AS DOUBLE)
     AS cleaning_fee,
-  CAST(NULLIF(TRIM("Occupancy Rate"), '') AS DOUBLE)
+  CAST(NULLIF(TRIM(occupancy_rate), '') AS DOUBLE)
     AS occupancy_rate,
-  CAST(NULLIF(TRIM("Active Listing Nights"), '') AS INTEGER)
+  CAST(NULLIF(TRIM(active_listing_nights), '') AS INTEGER)
     AS active_listing_nights,
-  CAST(NULLIF(TRIM("Number of Reservations"), '') AS INTEGER)
+  CAST(NULLIF(TRIM(number_of_reservations), '') AS INTEGER)
     AS number_of_bookings,
-  CAST(NULLIF(TRIM("Reservation Days"), '') AS INTEGER)
+  CAST(NULLIF(TRIM(reservation_days), '') AS INTEGER)
     AS count_reservation_days,
-  CAST(NULLIF(TRIM("Available Days"), '') AS INTEGER)
+  CAST(NULLIF(TRIM(available_days), '') AS INTEGER)
     AS count_available_days,
-  CAST(NULLIF(TRIM("Blocked Days"), '') AS INTEGER)
+  CAST(NULLIF(TRIM(blocked_days), '') AS INTEGER)
     AS count_blocked_days,
   _airdna_source_file,
   _airdna_drop_month,

@@ -3,8 +3,9 @@ version: 2
 models:
   - name: bronze_properties
     description: >-
-      As-received property information with source fields as VARCHAR, empty
-      fields as NULL, and bronze-tier metadata appended.
+      As-received property information with normalised source column names,
+      source values as VARCHAR, empty fields as NULL, and bronze-tier
+      metadata appended.
     columns:
       - name: _airdna_source_file
         description: Original data source filename.

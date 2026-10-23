@@ -6,8 +6,10 @@ macros:
       Return a DuckDB `read_csv()` expression for the gzipped CSV (.csv.gz)
       files supplied in AirDNA data deliveries with headers, double-quoted
       fields ('"'), and doubled-quote escapes ('""'). Reads source fields as
-      VARCHAR and includes the filename as `filename`. Hive partition
-      inference is disabled.
+      VARCHAR. Normalises column names by lowercasing, replacing spaces with
+      underscores, removing punctuation, and prefixing field names that match
+      reserved keywords with an underscore. Includes the filename as
+      `filename`. Hive partition inference is disabled.
     arguments:
       - name: location
         type: string

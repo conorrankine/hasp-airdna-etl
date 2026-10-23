@@ -4,30 +4,30 @@
 SELECT
   MD5(
     {{ hash_prefix('reservation_id') }} ||
-    NULLIF(TRIM("Reservation ID"), '')
+    NULLIF(TRIM(reservation_id), '')
   ) AS reservation_id,
   MD5(
-    {{ hash_prefix('property_id') }} || NULLIF(TRIM("Property ID"), '')
+    {{ hash_prefix('property_id') }} || NULLIF(TRIM(property_id), '')
   ) AS property_id,
-  CAST(NULLIF(TRIM("Date"), '') AS DATE)
+  CAST(NULLIF(TRIM(date), '') AS DATE)
     AS date,
-  NULLIF(TRIM("Status"), '') :: VARCHAR
+  NULLIF(TRIM(status), '') :: VARCHAR
     AS status,
-  CAST(NULLIF(TRIM("Active Listing Night"), '') AS BOOLEAN)
+  CAST(NULLIF(TRIM(active_listing_night), '') AS BOOLEAN)
     AS active_listing_night,
-  CAST(NULLIF(TRIM("Booked Date"), '') AS DATE)
+  CAST(NULLIF(TRIM(booked_date), '') AS DATE)
     AS booked_date,
-  CAST(NULLIF(TRIM("Price (Native)"), '') AS DOUBLE)
+  CAST(NULLIF(TRIM(price_native), '') AS DOUBLE)
     AS price,
-  CAST(NULLIF(TRIM("Amortized Cleaning Fee (Native)"), '') AS DOUBLE)
+  CAST(NULLIF(TRIM(amortized_cleaning_fee_native), '') AS DOUBLE)
     AS cleaning_fee,
-  CAST(NULLIF(TRIM("Daily Revenue (Native)"), '') AS DOUBLE)
+  CAST(NULLIF(TRIM(daily_revenue_native), '') AS DOUBLE)
     AS revenue,
-  CAST(NULLIF(TRIM("Guest Fee Percentage"), '') AS DOUBLE)
+  CAST(NULLIF(TRIM(guest_fee_percentage), '') AS DOUBLE)
     AS guest_fee_percentage,
-  CAST(NULLIF(TRIM("Host Fee Percentage Applied"), '') AS DOUBLE)
+  CAST(NULLIF(TRIM(host_fee_percentage_applied), '') AS DOUBLE)
     AS host_fee_percentage,
-  CAST(NULLIF(TRIM("Percent Discount Applied"), '') AS DOUBLE)
+  CAST(NULLIF(TRIM(percent_discount_applied), '') AS DOUBLE)
     AS percentage_discount_applied,
   _airdna_source_file,
   _airdna_drop_month,

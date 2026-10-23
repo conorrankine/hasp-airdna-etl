@@ -3,6 +3,7 @@
         {{ location }},
         header = true,
         all_varchar = true,
+        normalize_names = true,
         delim = ',',
         quote = '"',
         escape = '"',

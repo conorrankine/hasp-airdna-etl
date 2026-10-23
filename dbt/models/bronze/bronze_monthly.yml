@@ -4,8 +4,8 @@ models:
   - name: bronze_monthly
     description: >-
       As-received monthly resolution property performance data (PPD) with
-      source fields as VARCHAR, empty fields as NULL, and bronze-tier metadata
-      appended.
+      normalised source column names, source values as VARCHAR, empty fields
+      as NULL, and bronze-tier metadata appended.
     columns:
       - name: _airdna_source_file
         description: Original data source filename.
