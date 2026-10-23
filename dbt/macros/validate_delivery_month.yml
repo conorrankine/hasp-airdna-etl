@@ -1,0 +1,7 @@
+version: 2
+
+macros:
+  - name: validate_delivery_month
+    description: >-
+      Validate that `delivery_month` is a YYYY-MM string with a nonzero year
+      and month from 01 to 12; raises a compiler error on failure.

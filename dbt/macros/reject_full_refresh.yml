@@ -1,0 +1,7 @@
+version: 2
+
+macros:
+  - name: reject_full_refresh
+    description: >-
+      Reject full-refresh dbt builds to protect other stored deliveries; raises
+      a compiler error when the `full-refresh` flag is set.

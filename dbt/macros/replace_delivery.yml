@@ -1,0 +1,18 @@
+version: 2
+
+macros:
+  - name: get_incremental_replace_delivery_sql
+    description: >-
+      Return SQL to delete all target rows matching `delivery_month` in
+      `_airdna_drop_month` then append all staged rows. Retains all other data
+      deliveries. Empty staged rows clear all existing matched target rows.
+      Requires a validated `delivery_month` in YYYY-MM format. The incremental
+      materialisation manages the transaction.
+    arguments:
+      - name: arg_dict
+        type: dict[str, any]
+        description: >-
+          Dictionary supplied by dbt containing the target relation, staged
+          data relation, and destination columns; the target relation is used
+          to generate deletion SQL, and the dictionary is subsequently
+          forwarded to `get_incremental_append_sql` to generate insertion SQL.
