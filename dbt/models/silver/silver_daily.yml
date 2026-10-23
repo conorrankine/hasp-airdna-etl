@@ -7,6 +7,13 @@ models:
       with selected source fields renamed, standardised, and typed, source
       identifiers pseudonymised using salted and namespaced MD5 hashes,
       bronze-tier metadata retained, and silver-tier metadata appended.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - _airdna_drop_month
+              - property_id
+              - date
     columns:
       - name: reservation_id
         description: Salted and namespaced MD5 reservation identifier.
