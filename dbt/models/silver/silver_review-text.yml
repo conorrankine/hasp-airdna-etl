@@ -10,19 +10,40 @@ models:
     columns:
       - name: review_id
         description: Salted and namespaced MD5 review identifier.
+        data_tests:
+          - not_null
       - name: property_id
         description: Salted and namespaced MD5 property identifier.
+        data_tests:
+          - not_null
       - name: guest_id
         description: Salted and namespaced MD5 guest identifier.
+          - not_null
+      - name: review_date
+        description: Review date.
+        data_tests:
+          - not_null
       - name: _airdna_source_file
         description: Original data source filename.
+        data_tests:
+          - not_null
       - name: _airdna_drop_month
         description: Original data delivery month [YYYY-MM].
+        data_tests:
+          - not_null
       - name: _airdna_bronze_run_id
         description: dbt invocation identifier for the bronze tier build.
+        data_tests:
+          - not_null
       - name: _airdna_bronze_ingested_at
         description: dbt invocation start timestamp for the bronze tier build.
+        data_tests:
+          - not_null
       - name: _airdna_silver_run_id
         description: dbt invocation identifier for the silver tier build.
+        data_tests:
+          - not_null
       - name: _airdna_silver_built_at
         description: dbt invocation start timestamp for the silver tier build.
+        data_tests:
+          - not_null

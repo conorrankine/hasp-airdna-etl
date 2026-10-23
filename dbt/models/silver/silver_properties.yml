@@ -10,17 +10,31 @@ models:
     columns:
       - name: property_id
         description: Salted and namespaced MD5 property identifier.
+        data_tests:
+          - not_null
       - name: host_id
-        description: Salted and namespaced MD5 host identifier, preferring Airbnb over VRBO.
+        description: Salted and namespaced MD5 host identifier.
       - name: _airdna_source_file
         description: Original data source filename.
+        data_tests:
+          - not_null
       - name: _airdna_drop_month
         description: Original data delivery month [YYYY-MM].
+        data_tests:
+          - not_null
       - name: _airdna_bronze_run_id
         description: dbt invocation identifier for the bronze tier build.
+        data_tests:
+          - not_null
       - name: _airdna_bronze_ingested_at
         description: dbt invocation start timestamp for the bronze tier build.
+        data_tests:
+          - not_null
       - name: _airdna_silver_run_id
         description: dbt invocation identifier for the silver tier build.
+        data_tests:
+          - not_null
       - name: _airdna_silver_built_at
         description: dbt invocation start timestamp for the silver tier build.
+        data_tests:
+          - not_null
