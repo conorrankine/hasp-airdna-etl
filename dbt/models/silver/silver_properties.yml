@@ -13,6 +13,8 @@ models:
             combination_of_columns:
               - _airdna_drop_month
               - property_id
+          config:
+            where: "_airdna_drop_month = '{{ var('delivery_month') }}'"
     columns:
       - name: property_id
         description: Salted and namespaced MD5 property identifier.
