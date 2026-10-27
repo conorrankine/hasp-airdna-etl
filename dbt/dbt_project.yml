@@ -31,6 +31,9 @@ models:
           transaction: false
         - sql: "{{ validate_hash_salt_set() }}"
           transaction: false
+    gold:
+      +schema: gold
+      +materialized: table
 
 flags:
   send_anonymous_usage_stats: false
