@@ -14,7 +14,12 @@ models:
               - _airdna_drop_month
               - property_id
           config:
-            where: "_airdna_drop_month = '{{ var('delivery_month') }}'"
+            where: >-
+              {% if var('delivery_month', none) is not none %}
+                _airdna_drop_month = '{{ var("delivery_month") }}'
+              {% else %}
+                true
+              {% endif %}
     columns:
       - name: property_id
         description: Salted and namespaced MD5 property identifier.
