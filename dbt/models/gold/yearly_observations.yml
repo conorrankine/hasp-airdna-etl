@@ -1,0 +1,34 @@
+version: 2
+
+models:
+  - name: yearly_observations
+    description: >-
+      Yearly resolution property performance data (PPD) aggregated by property
+      and calendar year from all source silver-tier daily observations. Total
+      revenue (`revenue`), average daily revenue (`average_daily_revenue`), and
+      cleaning fees (`cleaning_fee`) default to zero when missing; the
+      occupancy rate (`occupancy_rate`) defaults to zero when undefined.
+      Bronze- and silver-tier metadata are not retained.
+    columns:
+      - name: property_id
+        description: Salted and namespaced MD5 property identifier.
+      - name: reporting_year
+        description: First calendar day of the reporting year.
+      - name: revenue
+        description: Total daily revenue in native currency; defaults to zero.
+      - name: average_daily_revenue
+        description: Mean non-null daily revenue in native currency; defaults to zero.
+      - name: cleaning_fee
+        description: Total amortised daily cleaning fees in native currency; defaults to zero.
+      - name: occupancy_rate
+        description: Reserved nights divided by active listing nights; defaults to zero when undefined.
+      - name: active_listing_nights
+        description: Number of daily observations marked as active listing nights.
+      - name: number_of_bookings
+        description: Number of distinct non-null reservation identifiers within the year.
+      - name: count_reservation_days
+        description: Number of daily observations with reserved status (R).
+      - name: count_available_days
+        description: Number of daily observations with available status (A).
+      - name: count_blocked_days
+        description: Number of daily observations with blocked status (B).

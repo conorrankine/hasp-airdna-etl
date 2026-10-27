@@ -1,0 +1,7 @@
+version: 2
+
+models:
+  - name: daily_observations
+    description: >-
+      Daily resolution property performance data (PPD) from all source silver-
+      tier data deliveries. Bronze- and silver-tier metadata are retained.
