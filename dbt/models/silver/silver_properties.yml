@@ -27,6 +27,94 @@ models:
           - not_null
       - name: host_id
         description: Salted and namespaced MD5 host identifier.
+      - name: listing_type
+        description: Listing type.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values:
+                  - 'Entire home/apt'
+                  - 'Hotel room'
+                  - 'Private room'
+                  - 'Shared room'
+      - name: real_estate_property_type
+        description: Real estate property type.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values:
+                  - 'House/villa'
+                  - 'Apt/Condo/Loft'
+                  - 'B&B'
+                  - 'Hotel/Hostel'
+                  - 'Unique'
+      - name: host_type
+        description: Host type.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values:
+                  - '1 Unit'
+                  - '2-5 Units'
+                  - '6-20 Units'
+                  - '21+ Units'
+      - name: country
+        description: Country.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values:
+                  - 'United Kingdom'
+      - name: state
+        description: State.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values:
+                  - 'East Midlands'
+                  - 'East of England'
+                  - 'London'
+                  - 'North East England'
+                  - 'North West England'
+                  - 'Scotland'
+                  - 'South East'
+                  - 'South West England'
+                  - 'Wales'
+                  - 'West Midlands'
+                  - 'Yorkshire and the Humber'
+      - name: price_tier
+        description: Price tier.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values:
+                  - 'budget'
+                  - 'economy'
+                  - 'midscale'
+                  - 'upscale'
+                  - 'luxury'
+      - name: cancellation_policy
+        description: Cancellation policy.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values:
+                  - 'flexible'
+                  - 'moderate'
+                  - 'limited'
+                  - 'firm'
+                  - 'strict'
+                  - 'super strict'
+                  - 'no refund'
+      - name: price_variability
+        description: Price variability.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values:
+                  - 'LOW'
+                  - 'MED'
+                  - 'HIGH'
       - name: _airdna_source_file
         description: Original data source filename.
         data_tests:

@@ -32,6 +32,13 @@ models:
         description: Observation date.
         data_tests:
           - not_null
+      - name: status
+        description: Status (A = available, R = reserved, B = blocked).
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['A', 'R', 'B']
       - name: _airdna_source_file
         description: Original data source filename.
         data_tests:
