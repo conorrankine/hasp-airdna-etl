@@ -1,0 +1,10 @@
+version: 2
+
+models:
+  - name: latest_properties
+    description: >-
+      Latest available AirDNA property information per property identifier,
+      selected across all silver-tier data deliveries by i) most recent
+      delivery month and then ii) most recent silver-tier build timestamp.
+      Properties missing from later data deliveries are retained. All source
+      silver-tier fields, and bronze- and silver-tier metadata, are retained.
