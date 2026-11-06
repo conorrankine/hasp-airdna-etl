@@ -1,0 +1,203 @@
+version: 2
+
+models:
+  - name: safeguarded_daily_properties
+    description: >-
+      Latest available property information for the safeguarded daily product.
+      Exported as a single Parquet file with internal metadata excluded. The
+      database view reads the exported file.
+    columns:
+      - name: property_id
+        description: >-
+          Property ID.
+      - name: host_id
+        description: >-
+          Host ID.
+      - name: created_date
+        description: >-
+          Date that AirDNA first observed the property on the platform.
+      - name: last_scraped_date
+        description: >-
+          Date that AirDNA last scraped the property information.
+      - name: last_calendar_update
+        description: >-
+          Date that AirDNA last scraped the calendar information.
+      - name: listing_title
+        description: >-
+          Property listing title.
+      - name: listing_type
+        description: >-
+          Property listing type (one of {'Entire home/apt', 'Hotel room',
+          'Private room', 'Shared room'}).
+      - name: property_type
+        description: >-
+          Property type.
+      - name: real_estate_property_type
+        description: >-
+          Real estate property type (one of {'House/villa', 'Apt/Condo/Loft',
+          'B&B', 'Hotel/Hostel', 'Unique'}).
+      - name: host_type
+        description: >-
+          Host type (by size; one of {'1 Unit', '2-5 Units', '6-20 Units', '21+
+          Units'}).
+      - name: country
+        description: >-
+          Country name.
+      - name: state
+        description: >-
+          State/region name.
+      - name: city
+        description: >-
+          City name.
+      - name: postcode
+        description: >-
+          Property postcode.
+      - name: neighborhood
+        description: >-
+          Neighborhood name.
+      - name: latitude
+        description: >-
+          Property latitude.
+      - name: longitude
+        description: >-
+          Property longitude.
+      - name: exact_location
+        description: >-
+          True if the latitude and longitude give the exact location of the
+          property, else False if the latitude and longitude are scrambled
+          coordinates within a 500 meter radius of the property.
+      - name: price_tier
+        description: >-
+          Price tier category (one of {'budget', 'economy', 'midscale',
+          'upscale', 'luxury'}).
+      - name: bedrooms
+        description: >-
+          Number of bedrooms.
+      - name: bathrooms
+        description: >-
+          Number of bathrooms.
+      - name: max_guests
+        description: >-
+          Maximum number of guests allowed.
+      - name: min_stay
+        description: >-
+          Minimum length of stay allowed.
+      - name: cancellation_policy
+        description: >-
+          Cancellation policy (one of {'flexible', 'moderate', 'limited',
+          'firm', 'strict', 'super strict', 'no refund'}).
+      - name: response_rate
+        description: >-
+          Response rate (0 - 100), i.e., the percentage of new inquiries and
+          reservation requests that the host responds to within 24h.
+      - name: check_in
+        description: >-
+          Check-in rule(s).
+      - name: check_out
+        description: >-
+          Check-out rule(s).
+      - name: price_variability
+        description: >-
+          Price variability (one of {'LOW', 'MED', 'HIGH'}).
+      - name: weekly_discount_pct
+        description: >-
+          Currently active weekly percentage discount rate.
+      - name: monthly_discount_pct
+        description: >-
+          Currently active monthly percentage discount rate.
+      - name: host_fee_pct
+        description: >-
+          Currently active host service fee percentage.
+      - name: revenue_ltm
+        description: >-
+          Revenue (£) over the last twelve months, including cleaning fees and
+          excluding all other fees.
+      - name: revenue_potential_ltm
+        description: >-
+          Revenue potential (£) over the last twelve months, including cleaning
+          fees and excluding all other fees.
+      - name: average_daily_revenue_ltm
+        description: >-
+          Average daily revenue (£) over the last twelve months.
+      - name: occupancy_rate_ltm
+        description: >-
+          Occupancy rate (fractional; 0.0 - 1.0) over the last twelve months.
+      - name: active_listing_nights_ltm
+        description: >-
+          Number of nights that the property was actively listed over the last
+          twelve months.
+      - name: number_of_bookings_ltm
+        description: >-
+          Number of bookings for the property over the last twelve months.
+      - name: number_of_reviews
+        description: >-
+          Number of reviews for the property.
+      - name: count_reservation_days_ltm
+        description: >-
+          Number of days that the property was reserved/booked over the last
+          twelve months.
+      - name: count_available_days_ltm
+        description: >-
+          Number of days that the property was unreserved/available over the
+          last twelve months.
+      - name: count_blocked_days_ltm
+        description: >-
+          Number of days that the property was blocked/unavailable over the last
+          twelve months.
+      - name: number_of_photos
+        description: >-
+          Number of photos of the property on the listing.
+      - name: instantbook
+        description: >-
+          True if the property is Instantbook-enabled (i.e., guests can book
+          without host/guest communication), else False.
+      - name: superhost
+        description: >-
+          True if the property host is an Airbnb Superhost, else False.
+      - name: overall_rating
+        description: >-
+          Overall rating (0 - 100; average) for the property.
+      - name: communication_rating
+        description: >-
+          Communication rating (0 - 10; average) for the property.
+      - name: accuracy_rating
+        description: >-
+          Accuracy rating (0 - 10; average) for the property.
+      - name: cleanliness_rating
+        description: >-
+          Cleanliness rating (0 - 10; average) for the property.
+      - name: check_in_rating
+        description: >-
+          Check-in experience rating (0 - 10; average) for the property.
+      - name: location_rating
+        description: >-
+          Location rating (0 - 10; average) for the property.
+      - name: value_rating
+        description: >-
+          Value-for-money rating (0 - 10; average) for the property.
+      - name: has_pool
+        description: >-
+          True if the property has a pool, else False.
+      - name: has_hot_tub
+        description: >-
+          True if the property has a hot tub, else False.
+      - name: has_aircon
+        description: >-
+          True if the property has air conditioning (AC), else False.
+      - name: has_gym
+        description: >-
+          True if the property has a gym, else False.
+      - name: has_kitchen
+        description: >-
+          True if the property has a kitchen, else False.
+      - name: has_parking
+        description: >-
+          True if the property has parking, else False.
+      - name: pets_allowed
+        description: >-
+          True if the property allows pets, else False.
+      - name: amenities
+        description: >-
+          Amenities available at the property in Python dictionary format, i.e.,
+          '{`key`: `val`}', where `key` is an amenity and `val` is a Boolean
+          (True/False) flag.

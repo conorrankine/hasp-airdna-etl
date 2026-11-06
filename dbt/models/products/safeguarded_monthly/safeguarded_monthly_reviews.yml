@@ -1,0 +1,35 @@
+version: 2
+
+models:
+  - name: safeguarded_monthly_reviews
+    description: >-
+      Monthly review counts and counts by star rating for the safeguarded
+      monthly product, aggregated from the latest version of each
+      property/review pair. Exported as a single Parquet file with internal
+      metadata excluded. The database view reads the exported file.
+    columns:
+      - name: property_id
+        description: >-
+          Property ID.
+      - name: reporting_month
+        description: >-
+          Reporting month; the date represents the first calendar day of the
+          month.
+      - name: review_count
+        description: >-
+          Number of reviews submitted in `reporting_month`.
+      - name: review_count_5_star
+        description: >-
+          Number of five-star reviews submitted in `reporting_month`.
+      - name: review_count_4_star
+        description: >-
+          Number of four-star reviews submitted in `reporting_month`.
+      - name: review_count_3_star
+        description: >-
+          Number of three-star reviews submitted in `reporting_month`.
+      - name: review_count_2_star
+        description: >-
+          Number of two-star reviews submitted in `reporting_month`.
+      - name: review_count_1_star
+        description: >-
+          Number of one-star reviews submitted in `reporting_month`.

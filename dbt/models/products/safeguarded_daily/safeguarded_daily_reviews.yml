@@ -1,0 +1,37 @@
+version: 2
+
+models:
+  - name: safeguarded_daily_reviews
+    description: >-
+      Latest available review metrics and guest information for the safeguarded
+      daily product. Review text, highlights, translations, and language codes
+      are excluded. Exported as a single Parquet file with internal metadata
+      excluded. The database view reads the exported file.
+    columns:
+      - name: review_id
+        description: >-
+          Review ID.
+      - name: property_id
+        description: >-
+          Property ID.
+      - name: guest_id
+        description: >-
+          Guest ID.
+      - name: review_date
+        description: >-
+          Date that the review was submitted.
+      - name: review_rating
+        description: >-
+          Review rating/score (1 - 5).
+      - name: guest_member_since
+        description: >-
+          Date that the reviewing guest registered their account.
+      - name: guest_city
+        description: >-
+          City of origin for the reviewing guest.
+      - name: guest_state
+        description: >-
+          State/region of origin for the reviewing guest.
+      - name: guest_country
+        description: >-
+          Country of origin for the reviewing guest.

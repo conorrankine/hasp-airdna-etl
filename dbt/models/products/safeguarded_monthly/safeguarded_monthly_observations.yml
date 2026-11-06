@@ -1,0 +1,56 @@
+version: 2
+
+models:
+  - name: safeguarded_monthly_observations
+    description: >-
+      Monthly property performance observations for the safeguarded monthly
+      product, aggregated from daily observations. Exported as a single Parquet
+      file with internal metadata excluded. The database view reads the exported
+      file.
+    columns:
+      - name: property_id
+        description: >-
+          Property ID.
+      - name: reporting_month
+        description: >-
+          Reporting month; the date represents the first calendar day of the
+          month.
+      - name: revenue
+        description: >-
+          Revenue (£) for `reporting_month`, including cleaning fees and
+          excluding all other fees. Defaults to 0 when all values in the
+          reporting period are null.
+      - name: average_daily_revenue
+        description: >-
+          Average daily revenue (£) over `reporting_month`, including cleaning
+          fees and excluding all other fees. Only non-null revenue values are
+          averaged. Defaults to 0 when all values in the reporting period are
+          null.
+      - name: cleaning_fee
+        description: >-
+          Cleaning fee (£) levied over `reporting_month`. Defaults to 0 when all
+          values in the reporting period are null.
+      - name: occupancy_rate
+        description: >-
+          Occupancy rate (fractional; 0.0 - 1.0) over `reporting_month`.
+          Defaults to 0 when there are no active listing nights in the reporting
+          period.
+      - name: active_listing_nights
+        description: >-
+          Number of nights that the property was actively listed over
+          `reporting_month`.
+      - name: number_of_bookings
+        description: >-
+          Number of bookings for the property over `reporting_month`.
+      - name: count_reservation_days
+        description: >-
+          Number of days that the property was reserved/booked over
+          `reporting_month`.
+      - name: count_available_days
+        description: >-
+          Number of days that the property was unreserved/available over
+          `reporting_month`.
+      - name: count_blocked_days
+        description: >-
+          Number of days that the property was blocked/unavailable over
+          `reporting_month`.

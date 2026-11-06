@@ -1,0 +1,48 @@
+version: 2
+
+models:
+  - name: safeguarded_daily_observations
+    description: >-
+      Daily property performance observations for the safeguarded daily product.
+      Exported as a single Parquet file with internal metadata excluded. The
+      database view reads the exported file.
+    columns:
+      - name: reservation_id
+        description: >-
+          Reservation ID.
+      - name: property_id
+        description: >-
+          Property ID.
+      - name: date
+        description: >-
+          Date.
+      - name: status
+        description: >-
+          Property status on `date` (one of {'A', 'R', 'B'} indicating the
+          statuses 'available', 'reserved', and 'blocked').
+      - name: active_listing_night
+        description: >-
+          True if the property was actively listed on `date`, else False.
+      - name: booked_date
+        description: >-
+          Date that the booking was placed.
+      - name: price
+        description: >-
+          Price (£) on `date`.
+      - name: cleaning_fee
+        description: >-
+          Amortised cleaning fee (£) levied on `date`.
+      - name: revenue
+        description: >-
+          Revenue (£) on `date`.
+      - name: guest_fee_percentage
+        description: >-
+          Platform/service fee charged to the guest as a percentage of `price`
+          on `date`.
+      - name: host_fee_percentage
+        description: >-
+          Platform/service fee charged to the host as a percentage of `revenue`
+          on `date`.
+      - name: percentage_discount_applied
+        description: >-
+          Percentage discount applied to `price` on `date`.
