@@ -23,34 +23,83 @@ models:
               {% endif %}
     columns:
       - name: property_id
-        description: Salted and namespaced MD5 property identifier.
+        description: >-
+          Property ID.
         data_tests:
           - not_null
       - name: reporting_month
-        description: Reporting month.
+        description: >-
+          Reporting month; the date represents the first calendar day of the
+          month.
         data_tests:
           - not_null
+      - name: active
+        description: >-
+          Whether the property was reserved or available and listed during the
+          month.
+      - name: revenue
+        description: >-
+          Revenue (£) for `reporting_month`, including cleaning fees and
+          excluding all other fees.
+      - name: revenue_potential
+        description: >-
+          Potential monthly revenue in native currency.
+      - name: average_daily_revenue
+        description: >-
+          Average daily revenue (£) over `reporting_month`, including cleaning
+          fees and excluding all other fees.
+      - name: cleaning_fee
+        description: >-
+          Cleaning fee (£) levied over `reporting_month`.
+      - name: occupancy_rate
+        description: >-
+          Occupancy rate (fractional; 0.0 - 1.0) over `reporting_month`.
+      - name: active_listing_nights
+        description: >-
+          Number of nights that the property was actively listed over
+          `reporting_month`.
+      - name: number_of_bookings
+        description: >-
+          Number of bookings for the property over `reporting_month`.
+      - name: count_reservation_days
+        description: >-
+          Number of days that the property was reserved/booked over
+          `reporting_month`.
+      - name: count_available_days
+        description: >-
+          Number of days that the property was unreserved/available over
+          `reporting_month`.
+      - name: count_blocked_days
+        description: >-
+          Number of days that the property was blocked/unavailable over
+          `reporting_month`.
       - name: _airdna_source_file
-        description: Original data source filename.
+        description: >-
+          Original data source filename.
         data_tests:
           - not_null
       - name: _airdna_drop_month
-        description: Original data delivery month [YYYY-MM].
+        description: >-
+          Original data delivery month [YYYY-MM].
         data_tests:
           - not_null
       - name: _airdna_bronze_run_id
-        description: dbt invocation identifier for the bronze tier build.
+        description: >-
+          dbt invocation identifier for the bronze tier build.
         data_tests:
           - not_null
       - name: _airdna_bronze_ingested_at
-        description: dbt invocation start timestamp for the bronze tier build.
+        description: >-
+          dbt invocation start timestamp for the bronze tier build.
         data_tests:
           - not_null
       - name: _airdna_silver_run_id
-        description: dbt invocation identifier for the silver tier build.
+        description: >-
+          dbt invocation identifier for the silver tier build.
         data_tests:
           - not_null
       - name: _airdna_silver_built_at
-        description: dbt invocation start timestamp for the silver tier build.
+        description: >-
+          dbt invocation start timestamp for the silver tier build.
         data_tests:
           - not_null

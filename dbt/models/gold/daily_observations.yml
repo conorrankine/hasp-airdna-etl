@@ -5,3 +5,61 @@ models:
     description: >-
       Daily resolution property performance data (PPD) from all source silver-
       tier data deliveries. Bronze- and silver-tier metadata are retained.
+    columns:
+      - name: reservation_id
+        description: >-
+          Reservation ID.
+      - name: property_id
+        description: >-
+          Property ID.
+      - name: date
+        description: >-
+          Date.
+      - name: status
+        description: >-
+          Property status on `date` (one of {'A', 'R', 'B'} indicating the
+          statuses 'available', 'reserved', and 'blocked').
+      - name: active_listing_night
+        description: >-
+          True if the property was actively listed on `date`, else False.
+      - name: booked_date
+        description: >-
+          Date that the booking was placed.
+      - name: price
+        description: >-
+          Price (£) on `date`.
+      - name: cleaning_fee
+        description: >-
+          Amortised cleaning fee (£) levied on `date`.
+      - name: revenue
+        description: >-
+          Revenue (£) on `date`.
+      - name: guest_fee_percentage
+        description: >-
+          Platform/service fee charged to the guest as a percentage of `price`
+          on `date`.
+      - name: host_fee_percentage
+        description: >-
+          Platform/service fee charged to the host as a percentage of `revenue`
+          on `date`.
+      - name: percentage_discount_applied
+        description: >-
+          Percentage discount applied to `price` on `date`.
+      - name: _airdna_source_file
+        description: >-
+          Original data source filename.
+      - name: _airdna_drop_month
+        description: >-
+          Original data delivery month [YYYY-MM].
+      - name: _airdna_bronze_run_id
+        description: >-
+          dbt invocation identifier for the bronze tier build.
+      - name: _airdna_bronze_ingested_at
+        description: >-
+          dbt invocation start timestamp for the bronze tier build.
+      - name: _airdna_silver_run_id
+        description: >-
+          dbt invocation identifier for the silver tier build.
+      - name: _airdna_silver_built_at
+        description: >-
+          dbt invocation start timestamp for the silver tier build.

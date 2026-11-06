@@ -11,24 +11,46 @@ models:
       Bronze- and silver-tier metadata are not retained.
     columns:
       - name: property_id
-        description: Salted and namespaced MD5 property identifier.
+        description: >-
+          Property ID.
       - name: reporting_year
-        description: First calendar day of the reporting year.
+        description: >-
+          Reporting year; the day represents the first calendar day of the year.
       - name: revenue
-        description: Total daily revenue in native currency; defaults to zero.
+        description: >-
+          Revenue (£) for `reporting_year`, including cleaning fees and
+          excluding all other fees. Defaults to 0 when all values in the
+          reporting period are null.
       - name: average_daily_revenue
-        description: Mean non-null daily revenue in native currency; defaults to zero.
+        description: >-
+          Average daily revenue (£) over `reporting_year`, including cleaning
+          fees and excluding all other fees. Only non-null revenue values are
+          averaged. Defaults to 0 when all values in the reporting period are
+          null.
       - name: cleaning_fee
-        description: Total amortised daily cleaning fees in native currency; defaults to zero.
+        description: >-
+          Cleaning fee (£) levied over `reporting_year`. Defaults to 0 when all
+          values in the reporting period are null.
       - name: occupancy_rate
-        description: Reserved nights divided by active listing nights; defaults to zero when undefined.
+        description: >-
+          Occupancy rate (fractional; 0.0 - 1.0) over `reporting_year`. Defaults
+          to 0 when there are no active listing nights in the reporting period.
       - name: active_listing_nights
-        description: Number of daily observations marked as active listing nights.
+        description: >-
+          Number of nights that the property was actively listed over
+          `reporting_year`.
       - name: number_of_bookings
-        description: Number of distinct non-null reservation identifiers within the year.
+        description: >-
+          Number of bookings for the property over `reporting_year`.
       - name: count_reservation_days
-        description: Number of daily observations with reserved status (R).
+        description: >-
+          Number of days that the property was reserved/booked over
+          `reporting_year`.
       - name: count_available_days
-        description: Number of daily observations with available status (A).
+        description: >-
+          Number of days that the property was unreserved/available over
+          `reporting_year`.
       - name: count_blocked_days
-        description: Number of daily observations with blocked status (B).
+        description: >-
+          Number of days that the property was blocked/unavailable over
+          `reporting_year`.

@@ -9,42 +9,88 @@ models:
       and silver-tier metadata appended.
     columns:
       - name: review_id
-        description: Salted and namespaced MD5 review identifier.
+        description: >-
+          Review ID.
         data_tests:
           - not_null
       - name: property_id
-        description: Salted and namespaced MD5 property identifier.
+        description: >-
+          Property ID.
         data_tests:
           - not_null
       - name: guest_id
-        description: Salted and namespaced MD5 guest identifier.
+        description: >-
+          Guest ID.
         data_tests:
           - not_null
       - name: review_date
-        description: Review date.
+        description: >-
+          Date that the review was submitted.
         data_tests:
           - not_null
+      - name: review_rating
+        description: >-
+          Review rating/score (1 - 5).
+        data_tests:
+          - accepted_values:
+              arguments:
+                values:
+                  - 1
+                  - 2
+                  - 3
+                  - 4
+                  - 5
+      - name: review_highlight
+        description: >-
+          Review highlight.
+      - name: review_text
+        description: >-
+          Review text (original language).
+      - name: review_language_code
+        description: >-
+          Review language code (original language).
+      - name: review_text_translated
+        description: >-
+          Review text (English).
+      - name: guest_member_since
+        description: >-
+          Date that the reviewing guest registered their account.
+      - name: guest_city
+        description: >-
+          City of origin for the reviewing guest.
+      - name: guest_state
+        description: >-
+          State/region of origin for the reviewing guest.
+      - name: guest_country
+        description: >-
+          Country of origin for the reviewing guest.
       - name: _airdna_source_file
-        description: Original data source filename.
+        description: >-
+          Original data source filename.
         data_tests:
           - not_null
       - name: _airdna_drop_month
-        description: Original data delivery month [YYYY-MM].
+        description: >-
+          Original data delivery month [YYYY-MM].
         data_tests:
           - not_null
       - name: _airdna_bronze_run_id
-        description: dbt invocation identifier for the bronze tier build.
+        description: >-
+          dbt invocation identifier for the bronze tier build.
         data_tests:
           - not_null
       - name: _airdna_bronze_ingested_at
-        description: dbt invocation start timestamp for the bronze tier build.
+        description: >-
+          dbt invocation start timestamp for the bronze tier build.
         data_tests:
           - not_null
       - name: _airdna_silver_run_id
-        description: dbt invocation identifier for the silver tier build.
+        description: >-
+          dbt invocation identifier for the silver tier build.
         data_tests:
           - not_null
       - name: _airdna_silver_built_at
-        description: dbt invocation start timestamp for the silver tier build.
+        description: >-
+          dbt invocation start timestamp for the silver tier build.
         data_tests:
           - not_null
