@@ -12,6 +12,9 @@ models:
       - name: property_id
         description: >-
           Property ID.
+        data_tests:
+          - not_null
+          - unique
       - name: host_id
         description: >-
           Host ID.

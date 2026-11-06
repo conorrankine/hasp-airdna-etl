@@ -8,13 +8,23 @@ models:
       most recent delivery month and then ii) most recent silver-tier build
       timestamp. All source silver-tier fields, and bronze- and silver-tier
       metadata, are retained.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - property_id
+              - review_id
     columns:
       - name: review_id
         description: >-
           Review ID.
+        data_tests:
+          - not_null
       - name: property_id
         description: >-
           Property ID.
+        data_tests:
+          - not_null
       - name: guest_id
         description: >-
           Guest ID.

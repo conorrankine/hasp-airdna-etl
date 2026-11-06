@@ -9,13 +9,23 @@ models:
       cleaning fees (`cleaning_fee`) default to zero when missing; the
       occupancy rate (`occupancy_rate`) defaults to zero when undefined.
       Bronze- and silver-tier metadata are not retained.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - property_id
+              - reporting_year
     columns:
       - name: property_id
         description: >-
           Property ID.
+        data_tests:
+          - not_null
       - name: reporting_year
         description: >-
           Reporting year; the day represents the first calendar day of the year.
+        data_tests:
+          - not_null
       - name: revenue
         description: >-
           Revenue (£) for `reporting_year`, including cleaning fees and
