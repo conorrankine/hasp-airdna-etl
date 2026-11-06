@@ -46,6 +46,8 @@ models:
         +schema: safeguarded_monthly
       safeguarded_yearly:
         +schema: safeguarded_yearly
+      safeguarded_review_text:
+        +schema: safeguarded_review_text
 
 flags:
   send_anonymous_usage_stats: false
