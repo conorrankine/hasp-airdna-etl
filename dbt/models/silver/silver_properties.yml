@@ -119,9 +119,21 @@ models:
       - name: latitude
         description: >-
           Property latitude.
+        data_tests:
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: -90
+                max_value: 90
+                inclusive: true
       - name: longitude
         description: >-
           Property longitude.
+        data_tests:
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: -180
+                max_value: 180
+                inclusive: true
       - name: exact_location
         description: >-
           True if the latitude and longitude give the exact location of the
@@ -143,15 +155,35 @@ models:
       - name: bedrooms
         description: >-
           Number of bedrooms.
+        data_tests:
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+                inclusive: true
       - name: bathrooms
         description: >-
           Number of bathrooms.
+        data_tests:
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+                inclusive: true
       - name: max_guests
         description: >-
           Maximum number of guests allowed.
+        data_tests:
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+                inclusive: true
       - name: min_stay
         description: >-
           Minimum length of stay allowed.
+        data_tests:
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+                inclusive: true
       - name: cancellation_policy
         description: >-
           Cancellation policy (one of {'flexible', 'moderate', 'limited',
@@ -171,6 +203,12 @@ models:
         description: >-
           Response rate (0 - 100), i.e., the percentage of new inquiries and
           reservation requests that the host responds to within 24h.
+        data_tests:
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+                max_value: 100
+                inclusive: true
       - name: check_in
         description: >-
           Check-in rule(s).
@@ -190,12 +228,30 @@ models:
       - name: weekly_discount_pct
         description: >-
           Currently active weekly percentage discount rate.
+        data_tests:
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+                max_value: 100
+                inclusive: true
       - name: monthly_discount_pct
         description: >-
           Currently active monthly percentage discount rate.
+        data_tests:
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+                max_value: 100
+                inclusive: true
       - name: host_fee_pct
         description: >-
           Currently active host service fee percentage.
+        data_tests:
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+                max_value: 100
+                inclusive: true
       - name: revenue_ltm
         description: >-
           Revenue (£) over the last twelve months, including cleaning fees and
@@ -210,31 +266,72 @@ models:
       - name: occupancy_rate_ltm
         description: >-
           Occupancy rate (fractional; 0.0 - 1.0) over the last twelve months.
+        data_tests:
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+                max_value: 1
+                inclusive: true
       - name: active_listing_nights_ltm
         description: >-
           Number of nights that the property was actively listed over the last
           twelve months.
+        data_tests:
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+                inclusive: true
       - name: number_of_bookings_ltm
         description: >-
           Number of bookings for the property over the last twelve months.
+        data_tests:
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+                inclusive: true
       - name: number_of_reviews
         description: >-
           Number of reviews for the property.
+        data_tests:
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+                inclusive: true
       - name: count_reservation_days_ltm
         description: >-
           Number of days that the property was reserved/booked over the last
           twelve months.
+        data_tests:
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+                inclusive: true
       - name: count_available_days_ltm
         description: >-
           Number of days that the property was unreserved/available over the
           last twelve months.
+        data_tests:
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+                inclusive: true
       - name: count_blocked_days_ltm
         description: >-
           Number of days that the property was blocked/unavailable over the last
           twelve months.
+        data_tests:
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+                inclusive: true
       - name: number_of_photos
         description: >-
           Number of photos of the property on the listing.
+        data_tests:
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+                inclusive: true
       - name: instantbook
         description: >-
           True if the property is Instantbook-enabled (i.e., guests can book
@@ -245,24 +342,68 @@ models:
       - name: overall_rating
         description: >-
           Overall rating (0 - 100; average) for the property.
+        data_tests:
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+                max_value: 100
+                inclusive: true
       - name: communication_rating
         description: >-
           Communication rating (0 - 10; average) for the property.
+        data_tests:
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+                max_value: 10
+                inclusive: true
       - name: accuracy_rating
         description: >-
           Accuracy rating (0 - 10; average) for the property.
+        data_tests:
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+                max_value: 10
+                inclusive: true
       - name: cleanliness_rating
         description: >-
           Cleanliness rating (0 - 10; average) for the property.
+        data_tests:
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+                max_value: 10
+                inclusive: true
       - name: check_in_rating
         description: >-
           Check-in experience rating (0 - 10; average) for the property.
+        data_tests:
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+                max_value: 10
+                inclusive: true
       - name: location_rating
         description: >-
           Location rating (0 - 10; average) for the property.
+        data_tests:
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+                max_value: 10
+                inclusive: true
+              config:
+                severity: warn
       - name: value_rating
         description: >-
           Value-for-money rating (0 - 10; average) for the property.
+        data_tests:
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+                max_value: 10
+                inclusive: true
       - name: has_pool
         description: >-
           True if the property has a pool, else False.

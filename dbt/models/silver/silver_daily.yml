@@ -66,13 +66,31 @@ models:
         description: >-
           Platform/service fee charged to the guest as a percentage of `price`
           on `date`.
+        data_tests:
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+                max_value: 100
+                inclusive: true
       - name: host_fee_percentage
         description: >-
           Platform/service fee charged to the host as a percentage of `revenue`
           on `date`.
+        data_tests:
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+                max_value: 100
+                inclusive: true
       - name: percentage_discount_applied
         description: >-
           Percentage discount applied to `price` on `date`.
+        data_tests:
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+                max_value: 100
+                inclusive: true
       - name: _airdna_source_file
         description: >-
           Original data source filename.

@@ -54,25 +54,60 @@ models:
       - name: occupancy_rate
         description: >-
           Occupancy rate (fractional; 0.0 - 1.0) over `reporting_month`.
+        data_tests:
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+                max_value: 1
+                inclusive: true
       - name: active_listing_nights
         description: >-
           Number of nights that the property was actively listed over
           `reporting_month`.
+        data_tests:
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+                max_value: "EXTRACT(DAY FROM LAST_DAY(reporting_month))"
+                inclusive: true
       - name: number_of_bookings
         description: >-
           Number of bookings for the property over `reporting_month`.
+        data_tests:
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+                inclusive: true
       - name: count_reservation_days
         description: >-
           Number of days that the property was reserved/booked over
           `reporting_month`.
+        data_tests:
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+                max_value: "EXTRACT(DAY FROM LAST_DAY(reporting_month))"
+                inclusive: true
       - name: count_available_days
         description: >-
           Number of days that the property was unreserved/available over
           `reporting_month`.
+        data_tests:
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+                max_value: "EXTRACT(DAY FROM LAST_DAY(reporting_month))"
+                inclusive: true
       - name: count_blocked_days
         description: >-
           Number of days that the property was blocked/unavailable over
           `reporting_month`.
+        data_tests:
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+                max_value: "EXTRACT(DAY FROM LAST_DAY(reporting_month))"
+                inclusive: true
       - name: _airdna_source_file
         description: >-
           Original data source filename.
