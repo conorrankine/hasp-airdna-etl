@@ -68,10 +68,6 @@ models:
           True if the latitude and longitude give the exact location of the
           property, else False if the latitude and longitude are scrambled
           coordinates within a 500 meter radius of the property.
-      - name: location_type
-        description: >-
-          AirDNA location classification; currently unpopulated in source
-          deliveries.
       - name: price_tier
         description: >-
           Price tier category (one of {'budget', 'economy', 'midscale',

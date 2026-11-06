@@ -43,8 +43,6 @@ SELECT
     AS longitude,
   CAST(NULLIF(TRIM(exact_location), '') AS BOOLEAN)
     AS exact_location,
-  NULLIF(TRIM(location_type), '') :: VARCHAR
-    AS location_type,
   NULLIF(TRIM(price_tier), '') :: VARCHAR
     AS price_tier,
   CAST(NULLIF(TRIM(bedrooms), '') AS INTEGER)
