@@ -1,0 +1,45 @@
+version: 2
+
+models:
+  - name: yearly_reviews
+    description: >-
+      Yearly resolution review counts aggregated by property and calendar
+      year from the latest available version of each property/review pair.
+      Total counts include reviews with missing ratings; star-specific counts
+      include only reviews with the corresponding rating. Bronze- and
+      silver-tier metadata are not retained.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - property_id
+              - reporting_year
+    columns:
+      - name: property_id
+        description: >-
+          Property ID.
+        data_tests:
+          - not_null
+      - name: reporting_year
+        description: >-
+          Reporting year; the day represents the first calendar day of the year.
+        data_tests:
+          - not_null
+      - name: review_count
+        description: >-
+          Number of reviews submitted in `reporting_year`.
+      - name: review_count_5_star
+        description: >-
+          Number of five-star reviews submitted in `reporting_year`.
+      - name: review_count_4_star
+        description: >-
+          Number of four-star reviews submitted in `reporting_year`.
+      - name: review_count_3_star
+        description: >-
+          Number of three-star reviews submitted in `reporting_year`.
+      - name: review_count_2_star
+        description: >-
+          Number of two-star reviews submitted in `reporting_year`.
+      - name: review_count_1_star
+        description: >-
+          Number of one-star reviews submitted in `reporting_year`.

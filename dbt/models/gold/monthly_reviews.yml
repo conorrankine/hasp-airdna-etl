@@ -1,0 +1,46 @@
+version: 2
+
+models:
+  - name: monthly_reviews
+    description: >-
+      Monthly resolution review counts aggregated by property and calendar
+      month from the latest available version of each property/review pair.
+      Total counts include reviews with missing ratings; star-specific counts
+      include only reviews with the corresponding rating. Bronze- and
+      silver-tier metadata are not retained.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - property_id
+              - reporting_month
+    columns:
+      - name: property_id
+        description: >-
+          Property ID.
+        data_tests:
+          - not_null
+      - name: reporting_month
+        description: >-
+          Reporting month; the date represents the first calendar day of the
+          month.
+        data_tests:
+          - not_null
+      - name: review_count
+        description: >-
+          Number of reviews submitted in `reporting_month`.
+      - name: review_count_5_star
+        description: >-
+          Number of five-star reviews submitted in `reporting_month`.
+      - name: review_count_4_star
+        description: >-
+          Number of four-star reviews submitted in `reporting_month`.
+      - name: review_count_3_star
+        description: >-
+          Number of three-star reviews submitted in `reporting_month`.
+      - name: review_count_2_star
+        description: >-
+          Number of two-star reviews submitted in `reporting_month`.
+      - name: review_count_1_star
+        description: >-
+          Number of one-star reviews submitted in `reporting_month`.
