@@ -224,3 +224,9 @@ models:
       - name: _airdna_silver_built_at
         description: >-
           dbt invocation start timestamp for the silver tier build.
+      - name: _airdna_gold_run_id
+        description: >-
+          dbt invocation identifier for the gold tier build.
+      - name: _airdna_gold_built_at
+        description: >-
+          dbt invocation start timestamp for the gold tier build.

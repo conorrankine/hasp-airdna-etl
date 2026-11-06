@@ -14,6 +14,10 @@ SELECT
   COUNT(DISTINCT reservation_id) AS number_of_bookings,
   COUNT(*) FILTER (WHERE status = 'R') AS count_reservation_days,
   COUNT(*) FILTER (WHERE status = 'A') AS count_available_days,
-  COUNT(*) FILTER (WHERE status = 'B') AS count_blocked_days
+  COUNT(*) FILTER (WHERE status = 'B') AS count_blocked_days,
+  '{{ invocation_id }}' :: VARCHAR
+    AS _airdna_gold_run_id,
+  '{{ run_started_at.isoformat() }}' :: TIMESTAMPTZ
+    AS _airdna_gold_built_at
 FROM {{ ref('daily_observations') }}
 GROUP BY property_id, reporting_month

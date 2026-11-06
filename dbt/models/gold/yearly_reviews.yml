@@ -43,3 +43,9 @@ models:
       - name: review_count_1_star
         description: >-
           Number of one-star reviews submitted in `reporting_year`.
+      - name: _airdna_gold_run_id
+        description: >-
+          dbt invocation identifier for the gold tier build.
+      - name: _airdna_gold_built_at
+        description: >-
+          dbt invocation start timestamp for the gold tier build.

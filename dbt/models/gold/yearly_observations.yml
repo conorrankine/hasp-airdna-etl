@@ -64,3 +64,9 @@ models:
         description: >-
           Number of days that the property was blocked/unavailable over
           `reporting_year`.
+      - name: _airdna_gold_run_id
+        description: >-
+          dbt invocation identifier for the gold tier build.
+      - name: _airdna_gold_built_at
+        description: >-
+          dbt invocation start timestamp for the gold tier build.
