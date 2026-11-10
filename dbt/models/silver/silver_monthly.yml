@@ -23,35 +23,43 @@ models:
               {% endif %}
     columns:
       - name: property_id
+        data_type: VARCHAR
         description: >-
           Property ID.
         data_tests:
           - not_null
       - name: reporting_month
+        data_type: DATE
         description: >-
           Reporting month; the date represents the first calendar day of the
           month.
         data_tests:
           - not_null
       - name: active
+        data_type: BOOLEAN
         description: >-
           Whether the property was reserved or available and listed during the
           month.
       - name: revenue
+        data_type: DOUBLE
         description: >-
           Revenue (£) for `reporting_month`, including cleaning fees and
           excluding all other fees.
       - name: revenue_potential
+        data_type: DOUBLE
         description: >-
           Potential monthly revenue in native currency.
       - name: average_daily_revenue
+        data_type: DOUBLE
         description: >-
           Average daily revenue (£) over `reporting_month`, including cleaning
           fees and excluding all other fees.
       - name: cleaning_fee
+        data_type: DOUBLE
         description: >-
           Cleaning fee (£) levied over `reporting_month`.
       - name: occupancy_rate
+        data_type: DOUBLE
         description: >-
           Occupancy rate (fractional; 0.0 - 1.0) over `reporting_month`.
         data_tests:
@@ -61,6 +69,7 @@ models:
                 max_value: 1
                 inclusive: true
       - name: active_listing_nights
+        data_type: INTEGER
         description: >-
           Number of nights that the property was actively listed over
           `reporting_month`.
@@ -71,6 +80,7 @@ models:
                 max_value: "EXTRACT(DAY FROM LAST_DAY(reporting_month))"
                 inclusive: true
       - name: number_of_bookings
+        data_type: INTEGER
         description: >-
           Number of bookings for the property over `reporting_month`.
         data_tests:
@@ -79,6 +89,7 @@ models:
                 min_value: 0
                 inclusive: true
       - name: count_reservation_days
+        data_type: INTEGER
         description: >-
           Number of days that the property was reserved/booked over
           `reporting_month`.
@@ -89,6 +100,7 @@ models:
                 max_value: "EXTRACT(DAY FROM LAST_DAY(reporting_month))"
                 inclusive: true
       - name: count_available_days
+        data_type: INTEGER
         description: >-
           Number of days that the property was unreserved/available over
           `reporting_month`.
@@ -99,6 +111,7 @@ models:
                 max_value: "EXTRACT(DAY FROM LAST_DAY(reporting_month))"
                 inclusive: true
       - name: count_blocked_days
+        data_type: INTEGER
         description: >-
           Number of days that the property was blocked/unavailable over
           `reporting_month`.
@@ -109,31 +122,37 @@ models:
                 max_value: "EXTRACT(DAY FROM LAST_DAY(reporting_month))"
                 inclusive: true
       - name: _airdna_source_file
+        data_type: VARCHAR
         description: >-
           Original data source filename.
         data_tests:
           - not_null
       - name: _airdna_drop_month
+        data_type: VARCHAR
         description: >-
           Original data delivery month [YYYY-MM].
         data_tests:
           - not_null
       - name: _airdna_bronze_run_id
+        data_type: VARCHAR
         description: >-
           dbt invocation identifier for the bronze tier build.
         data_tests:
           - not_null
       - name: _airdna_bronze_ingested_at
+        data_type: TIMESTAMPTZ
         description: >-
           dbt invocation start timestamp for the bronze tier build.
         data_tests:
           - not_null
       - name: _airdna_silver_run_id
+        data_type: VARCHAR
         description: >-
           dbt invocation identifier for the silver tier build.
         data_tests:
           - not_null
       - name: _airdna_silver_built_at
+        data_type: TIMESTAMPTZ
         description: >-
           dbt invocation start timestamp for the silver tier build.
         data_tests:

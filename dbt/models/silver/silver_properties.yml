@@ -22,26 +22,33 @@ models:
               {% endif %}
     columns:
       - name: property_id
+        data_type: VARCHAR
         description: >-
           Property ID.
         data_tests:
           - not_null
       - name: host_id
+        data_type: VARCHAR
         description: >-
           Host ID.
       - name: created_date
+        data_type: DATE
         description: >-
           Date that AirDNA first observed the property on the platform.
       - name: last_scraped_date
+        data_type: DATE
         description: >-
           Date that AirDNA last scraped the property information.
       - name: last_calendar_update
+        data_type: DATE
         description: >-
           Date that AirDNA last scraped the calendar information.
       - name: listing_title
+        data_type: VARCHAR
         description: >-
           Property listing title.
       - name: listing_type
+        data_type: VARCHAR
         description: >-
           Property listing type (one of {'Entire home/apt', 'Hotel room',
           'Private room', 'Shared room'}).
@@ -54,9 +61,11 @@ models:
                   - 'Private room'
                   - 'Shared room'
       - name: property_type
+        data_type: VARCHAR
         description: >-
           Property type.
       - name: real_estate_property_type
+        data_type: VARCHAR
         description: >-
           Real estate property type (one of {'House/villa', 'Apt/Condo/Loft',
           'B&B', 'Hotel/Hostel', 'Unique'}).
@@ -70,6 +79,7 @@ models:
                   - 'Hotel/Hostel'
                   - 'Unique'
       - name: host_type
+        data_type: VARCHAR
         description: >-
           Host type (by size; one of {'1 Unit', '2-5 Units', '6-20 Units', '21+
           Units'}).
@@ -82,6 +92,7 @@ models:
                   - '6-20 Units'
                   - '21+ Units'
       - name: country
+        data_type: VARCHAR
         description: >-
           Country name.
         data_tests:
@@ -90,6 +101,7 @@ models:
                 values:
                   - 'United Kingdom'
       - name: state
+        data_type: VARCHAR
         description: >-
           State/region name.
         data_tests:
@@ -108,15 +120,19 @@ models:
                   - 'West Midlands'
                   - 'Yorkshire and the Humber'
       - name: city
+        data_type: VARCHAR
         description: >-
           City name.
       - name: postcode
+        data_type: VARCHAR
         description: >-
           Property postcode.
       - name: neighborhood
+        data_type: VARCHAR
         description: >-
           Neighborhood name.
       - name: latitude
+        data_type: DOUBLE
         description: >-
           Property latitude.
         data_tests:
@@ -126,6 +142,7 @@ models:
                 max_value: 90
                 inclusive: true
       - name: longitude
+        data_type: DOUBLE
         description: >-
           Property longitude.
         data_tests:
@@ -135,11 +152,13 @@ models:
                 max_value: 180
                 inclusive: true
       - name: exact_location
+        data_type: BOOLEAN
         description: >-
           True if the latitude and longitude give the exact location of the
           property, else False if the latitude and longitude are scrambled
           coordinates within a 500 meter radius of the property.
       - name: price_tier
+        data_type: VARCHAR
         description: >-
           Price tier category (one of {'budget', 'economy', 'midscale',
           'upscale', 'luxury'}).
@@ -153,6 +172,7 @@ models:
                   - 'upscale'
                   - 'luxury'
       - name: bedrooms
+        data_type: INTEGER
         description: >-
           Number of bedrooms.
         data_tests:
@@ -161,6 +181,7 @@ models:
                 min_value: 0
                 inclusive: true
       - name: bathrooms
+        data_type: DOUBLE
         description: >-
           Number of bathrooms.
         data_tests:
@@ -169,6 +190,7 @@ models:
                 min_value: 0
                 inclusive: true
       - name: max_guests
+        data_type: INTEGER
         description: >-
           Maximum number of guests allowed.
         data_tests:
@@ -177,6 +199,7 @@ models:
                 min_value: 0
                 inclusive: true
       - name: min_stay
+        data_type: INTEGER
         description: >-
           Minimum length of stay allowed.
         data_tests:
@@ -185,6 +208,7 @@ models:
                 min_value: 0
                 inclusive: true
       - name: cancellation_policy
+        data_type: VARCHAR
         description: >-
           Cancellation policy (one of {'flexible', 'moderate', 'limited',
           'firm', 'strict', 'super strict', 'no refund'}).
@@ -200,6 +224,7 @@ models:
                   - 'super strict'
                   - 'no refund'
       - name: response_rate
+        data_type: INTEGER
         description: >-
           Response rate (0 - 100), i.e., the percentage of new inquiries and
           reservation requests that the host responds to within 24h.
@@ -210,12 +235,15 @@ models:
                 max_value: 100
                 inclusive: true
       - name: check_in
+        data_type: VARCHAR
         description: >-
           Check-in rule(s).
       - name: check_out
+        data_type: VARCHAR
         description: >-
           Check-out rule(s).
       - name: price_variability
+        data_type: VARCHAR
         description: >-
           Price variability (one of {'LOW', 'MED', 'HIGH'}).
         data_tests:
@@ -226,6 +254,7 @@ models:
                   - 'MED'
                   - 'HIGH'
       - name: weekly_discount_pct
+        data_type: DOUBLE
         description: >-
           Currently active weekly percentage discount rate.
         data_tests:
@@ -235,6 +264,7 @@ models:
                 max_value: 100
                 inclusive: true
       - name: monthly_discount_pct
+        data_type: DOUBLE
         description: >-
           Currently active monthly percentage discount rate.
         data_tests:
@@ -244,6 +274,7 @@ models:
                 max_value: 100
                 inclusive: true
       - name: host_fee_pct
+        data_type: DOUBLE
         description: >-
           Currently active host service fee percentage.
         data_tests:
@@ -253,17 +284,21 @@ models:
                 max_value: 100
                 inclusive: true
       - name: revenue_ltm
+        data_type: DOUBLE
         description: >-
           Revenue (£) over the last twelve months, including cleaning fees and
           excluding all other fees.
       - name: revenue_potential_ltm
+        data_type: DOUBLE
         description: >-
           Revenue potential (£) over the last twelve months, including cleaning
           fees and excluding all other fees.
       - name: average_daily_revenue_ltm
+        data_type: DOUBLE
         description: >-
           Average daily revenue (£) over the last twelve months.
       - name: occupancy_rate_ltm
+        data_type: DOUBLE
         description: >-
           Occupancy rate (fractional; 0.0 - 1.0) over the last twelve months.
         data_tests:
@@ -273,6 +308,7 @@ models:
                 max_value: 1
                 inclusive: true
       - name: active_listing_nights_ltm
+        data_type: INTEGER
         description: >-
           Number of nights that the property was actively listed over the last
           twelve months.
@@ -282,6 +318,7 @@ models:
                 min_value: 0
                 inclusive: true
       - name: number_of_bookings_ltm
+        data_type: INTEGER
         description: >-
           Number of bookings for the property over the last twelve months.
         data_tests:
@@ -290,6 +327,7 @@ models:
                 min_value: 0
                 inclusive: true
       - name: number_of_reviews
+        data_type: INTEGER
         description: >-
           Number of reviews for the property.
         data_tests:
@@ -298,6 +336,7 @@ models:
                 min_value: 0
                 inclusive: true
       - name: count_reservation_days_ltm
+        data_type: INTEGER
         description: >-
           Number of days that the property was reserved/booked over the last
           twelve months.
@@ -307,6 +346,7 @@ models:
                 min_value: 0
                 inclusive: true
       - name: count_available_days_ltm
+        data_type: INTEGER
         description: >-
           Number of days that the property was unreserved/available over the
           last twelve months.
@@ -316,6 +356,7 @@ models:
                 min_value: 0
                 inclusive: true
       - name: count_blocked_days_ltm
+        data_type: INTEGER
         description: >-
           Number of days that the property was blocked/unavailable over the last
           twelve months.
@@ -325,6 +366,7 @@ models:
                 min_value: 0
                 inclusive: true
       - name: number_of_photos
+        data_type: INTEGER
         description: >-
           Number of photos of the property on the listing.
         data_tests:
@@ -333,13 +375,16 @@ models:
                 min_value: 0
                 inclusive: true
       - name: instantbook
+        data_type: BOOLEAN
         description: >-
           True if the property is Instantbook-enabled (i.e., guests can book
           without host/guest communication), else False.
       - name: superhost
+        data_type: BOOLEAN
         description: >-
           True if the property host is an Airbnb Superhost, else False.
       - name: overall_rating
+        data_type: INTEGER
         description: >-
           Overall rating (0 - 100; average) for the property.
         data_tests:
@@ -349,6 +394,7 @@ models:
                 max_value: 100
                 inclusive: true
       - name: communication_rating
+        data_type: INTEGER
         description: >-
           Communication rating (0 - 10; average) for the property.
         data_tests:
@@ -358,6 +404,7 @@ models:
                 max_value: 10
                 inclusive: true
       - name: accuracy_rating
+        data_type: INTEGER
         description: >-
           Accuracy rating (0 - 10; average) for the property.
         data_tests:
@@ -367,6 +414,7 @@ models:
                 max_value: 10
                 inclusive: true
       - name: cleanliness_rating
+        data_type: INTEGER
         description: >-
           Cleanliness rating (0 - 10; average) for the property.
         data_tests:
@@ -376,6 +424,7 @@ models:
                 max_value: 10
                 inclusive: true
       - name: check_in_rating
+        data_type: INTEGER
         description: >-
           Check-in experience rating (0 - 10; average) for the property.
         data_tests:
@@ -385,6 +434,7 @@ models:
                 max_value: 10
                 inclusive: true
       - name: location_rating
+        data_type: INTEGER
         description: >-
           Location rating (0 - 10; average) for the property.
         data_tests:
@@ -396,6 +446,7 @@ models:
               config:
                 severity: warn
       - name: value_rating
+        data_type: INTEGER
         description: >-
           Value-for-money rating (0 - 10; average) for the property.
         data_tests:
@@ -405,57 +456,71 @@ models:
                 max_value: 10
                 inclusive: true
       - name: has_pool
+        data_type: BOOLEAN
         description: >-
           True if the property has a pool, else False.
       - name: has_hot_tub
+        data_type: BOOLEAN
         description: >-
           True if the property has a hot tub, else False.
       - name: has_aircon
+        data_type: BOOLEAN
         description: >-
           True if the property has air conditioning (AC), else False.
       - name: has_gym
+        data_type: BOOLEAN
         description: >-
           True if the property has a gym, else False.
       - name: has_kitchen
+        data_type: BOOLEAN
         description: >-
           True if the property has a kitchen, else False.
       - name: has_parking
+        data_type: BOOLEAN
         description: >-
           True if the property has parking, else False.
       - name: pets_allowed
+        data_type: BOOLEAN
         description: >-
           True if the property allows pets, else False.
       - name: amenities
+        data_type: VARCHAR
         description: >-
           Amenities available at the property in Python dictionary format, i.e.,
           '{`key`: `val`}', where `key` is an amenity and `val` is a Boolean
           (True/False) flag.
       - name: _airdna_source_file
+        data_type: VARCHAR
         description: >-
           Original data source filename.
         data_tests:
           - not_null
       - name: _airdna_drop_month
+        data_type: VARCHAR
         description: >-
           Original data delivery month [YYYY-MM].
         data_tests:
           - not_null
       - name: _airdna_bronze_run_id
+        data_type: VARCHAR
         description: >-
           dbt invocation identifier for the bronze tier build.
         data_tests:
           - not_null
       - name: _airdna_bronze_ingested_at
+        data_type: TIMESTAMPTZ
         description: >-
           dbt invocation start timestamp for the bronze tier build.
         data_tests:
           - not_null
       - name: _airdna_silver_run_id
+        data_type: VARCHAR
         description: >-
           dbt invocation identifier for the silver tier build.
         data_tests:
           - not_null
       - name: _airdna_silver_built_at
+        data_type: TIMESTAMPTZ
         description: >-
           dbt invocation start timestamp for the silver tier build.
         data_tests:
