@@ -20,6 +20,7 @@ models:
           Property ID.
         data_tests:
           - not_null
+          - dbt_utils.at_least_one
       - name: reporting_month
         description: >-
           Reporting month; the date represents the first calendar day of the

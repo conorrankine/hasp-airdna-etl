@@ -7,43 +7,67 @@ models:
       information for the safeguarded review text product. Exported as a single
       Parquet file with internal metadata excluded. The database view reads the
       exported file.
+    data_tests:
+      - dbt_utils.equal_rowcount:
+          arguments:
+            compare_model: ref('latest_reviews')
     columns:
       - name: review_id
+        data_type: STRING
         description: >-
           Review ID.
+        data_tests:
+          - not_null
       - name: property_id
+        data_type: STRING
         description: >-
           Property ID.
+        data_tests:
+          - not_null
+          - dbt_utils.at_least_one
       - name: guest_id
+        data_type: STRING
         description: >-
           Guest ID.
       - name: review_date
+        data_type: DATE
         description: >-
           Date that the review was submitted.
+        data_tests:
+          - not_null
       - name: review_rating
+        data_type: INTEGER
         description: >-
           Review rating/score (1 - 5).
       - name: review_highlight
+        data_type: STRING
         description: >-
           Review highlight.
       - name: review_text
+        data_type: STRING
         description: >-
           Review text (original language).
       - name: review_language_code
+        data_type: STRING
         description: >-
           Review language code (original language).
       - name: review_text_translated
+        data_type: STRING
         description: >-
           Review text (English).
       - name: guest_member_since
+        data_type: DATE
         description: >-
           Date that the reviewing guest registered their account.
       - name: guest_city
+        data_type: STRING
         description: >-
           City of origin for the reviewing guest.
       - name: guest_state
+        data_type: STRING
         description: >-
           State/region of origin for the reviewing guest.
       - name: guest_country
+        data_type: STRING
         description: >-
           Country of origin for the reviewing guest.

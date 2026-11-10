@@ -7,29 +7,46 @@ models:
       monthly product, aggregated from the latest version of each
       property/review pair. Exported as a single Parquet file with internal
       metadata excluded. The database view reads the exported file.
+    data_tests:
+      - dbt_utils.equal_rowcount:
+          arguments:
+            compare_model: ref('monthly_reviews')
     columns:
       - name: property_id
+        data_type: STRING
         description: >-
           Property ID.
+        data_tests:
+          - not_null
+          - dbt_utils.at_least_one
       - name: reporting_month
+        data_type: DATE
         description: >-
           Reporting month; the date represents the first calendar day of the
           month.
+        data_tests:
+          - not_null
       - name: review_count
+        data_type: INTEGER
         description: >-
           Number of reviews submitted in `reporting_month`.
       - name: review_count_5_star
+        data_type: INTEGER
         description: >-
           Number of five-star reviews submitted in `reporting_month`.
       - name: review_count_4_star
+        data_type: INTEGER
         description: >-
           Number of four-star reviews submitted in `reporting_month`.
       - name: review_count_3_star
+        data_type: INTEGER
         description: >-
           Number of three-star reviews submitted in `reporting_month`.
       - name: review_count_2_star
+        data_type: INTEGER
         description: >-
           Number of two-star reviews submitted in `reporting_month`.
       - name: review_count_1_star
+        data_type: INTEGER
         description: >-
           Number of one-star reviews submitted in `reporting_month`.

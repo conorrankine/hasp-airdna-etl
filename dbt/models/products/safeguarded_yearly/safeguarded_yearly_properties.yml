@@ -6,197 +6,263 @@ models:
       Latest available property information for the safeguarded yearly product.
       Exported as a single Parquet file with internal metadata excluded. The
       database view reads the exported file.
+    data_tests:
+      - dbt_utils.equal_rowcount:
+          arguments:
+            compare_model: ref('latest_properties')
     columns:
       - name: property_id
+        data_type: STRING
         description: >-
           Property ID.
+        data_tests:
+          - not_null
+          - dbt_utils.at_least_one
       - name: host_id
+        data_type: STRING
         description: >-
           Host ID.
       - name: created_date
+        data_type: DATE
         description: >-
           Date that AirDNA first observed the property on the platform.
       - name: last_scraped_date
+        data_type: DATE
         description: >-
           Date that AirDNA last scraped the property information.
       - name: last_calendar_update
+        data_type: DATE
         description: >-
           Date that AirDNA last scraped the calendar information.
       - name: listing_title
+        data_type: STRING
         description: >-
           Property listing title.
       - name: listing_type
+        data_type: STRING
         description: >-
           Property listing type (one of {'Entire home/apt', 'Hotel room',
           'Private room', 'Shared room'}).
       - name: property_type
+        data_type: STRING
         description: >-
           Property type.
       - name: real_estate_property_type
+        data_type: STRING
         description: >-
           Real estate property type (one of {'House/villa', 'Apt/Condo/Loft',
           'B&B', 'Hotel/Hostel', 'Unique'}).
       - name: host_type
+        data_type: STRING
         description: >-
           Host type (by size; one of {'1 Unit', '2-5 Units', '6-20 Units', '21+
           Units'}).
       - name: country
+        data_type: STRING
         description: >-
           Country name.
       - name: state
+        data_type: STRING
         description: >-
           State/region name.
       - name: city
+        data_type: STRING
         description: >-
           City name.
       - name: postcode
+        data_type: STRING
         description: >-
           Property postcode.
       - name: neighborhood
+        data_type: STRING
         description: >-
           Neighborhood name.
       - name: latitude
+        data_type: DOUBLE
         description: >-
           Property latitude.
       - name: longitude
+        data_type: DOUBLE
         description: >-
           Property longitude.
       - name: exact_location
+        data_type: BOOLEAN
         description: >-
           True if the latitude and longitude give the exact location of the
           property, else False if the latitude and longitude are scrambled
           coordinates within a 500 meter radius of the property.
       - name: price_tier
+        data_type: STRING
         description: >-
           Price tier category (one of {'budget', 'economy', 'midscale',
           'upscale', 'luxury'}).
       - name: bedrooms
+        data_type: INTEGER
         description: >-
           Number of bedrooms.
       - name: bathrooms
+        data_type: DOUBLE
         description: >-
           Number of bathrooms.
       - name: max_guests
+        data_type: INTEGER
         description: >-
           Maximum number of guests allowed.
       - name: min_stay
+        data_type: INTEGER
         description: >-
           Minimum length of stay allowed.
       - name: cancellation_policy
+        data_type: STRING
         description: >-
           Cancellation policy (one of {'flexible', 'moderate', 'limited',
           'firm', 'strict', 'super strict', 'no refund'}).
       - name: response_rate
+        data_type: INTEGER
         description: >-
           Response rate (0 - 100), i.e., the percentage of new inquiries and
           reservation requests that the host responds to within 24h.
       - name: check_in
+        data_type: STRING
         description: >-
           Check-in rule(s).
       - name: check_out
+        data_type: STRING
         description: >-
           Check-out rule(s).
       - name: price_variability
+        data_type: STRING
         description: >-
           Price variability (one of {'LOW', 'MED', 'HIGH'}).
       - name: weekly_discount_pct
+        data_type: DOUBLE
         description: >-
           Currently active weekly percentage discount rate.
       - name: monthly_discount_pct
+        data_type: DOUBLE
         description: >-
           Currently active monthly percentage discount rate.
       - name: host_fee_pct
+        data_type: DOUBLE
         description: >-
           Currently active host service fee percentage.
       - name: revenue_ltm
+        data_type: DOUBLE
         description: >-
           Revenue (£) over the last twelve months, including cleaning fees and
           excluding all other fees.
       - name: revenue_potential_ltm
+        data_type: DOUBLE
         description: >-
           Revenue potential (£) over the last twelve months, including cleaning
           fees and excluding all other fees.
       - name: average_daily_revenue_ltm
+        data_type: DOUBLE
         description: >-
           Average daily revenue (£) over the last twelve months.
       - name: occupancy_rate_ltm
+        data_type: DOUBLE
         description: >-
           Occupancy rate (fractional; 0.0 - 1.0) over the last twelve months.
       - name: active_listing_nights_ltm
+        data_type: INTEGER
         description: >-
           Number of nights that the property was actively listed over the last
           twelve months.
       - name: number_of_bookings_ltm
+        data_type: INTEGER
         description: >-
           Number of bookings for the property over the last twelve months.
       - name: number_of_reviews
+        data_type: INTEGER
         description: >-
           Number of reviews for the property.
       - name: count_reservation_days_ltm
+        data_type: INTEGER
         description: >-
           Number of days that the property was reserved/booked over the last
           twelve months.
       - name: count_available_days_ltm
+        data_type: INTEGER
         description: >-
           Number of days that the property was unreserved/available over the
           last twelve months.
       - name: count_blocked_days_ltm
+        data_type: INTEGER
         description: >-
           Number of days that the property was blocked/unavailable over the last
           twelve months.
       - name: number_of_photos
+        data_type: INTEGER
         description: >-
           Number of photos of the property on the listing.
       - name: instantbook
+        data_type: BOOLEAN
         description: >-
           True if the property is Instantbook-enabled (i.e., guests can book
           without host/guest communication), else False.
       - name: superhost
+        data_type: BOOLEAN
         description: >-
           True if the property host is an Airbnb Superhost, else False.
       - name: overall_rating
+        data_type: INTEGER
         description: >-
           Overall rating (0 - 100; average) for the property.
       - name: communication_rating
+        data_type: INTEGER
         description: >-
           Communication rating (0 - 10; average) for the property.
       - name: accuracy_rating
+        data_type: INTEGER
         description: >-
           Accuracy rating (0 - 10; average) for the property.
       - name: cleanliness_rating
+        data_type: INTEGER
         description: >-
           Cleanliness rating (0 - 10; average) for the property.
       - name: check_in_rating
+        data_type: INTEGER
         description: >-
           Check-in experience rating (0 - 10; average) for the property.
       - name: location_rating
+        data_type: INTEGER
         description: >-
           Location rating (0 - 10; average) for the property.
       - name: value_rating
+        data_type: INTEGER
         description: >-
           Value-for-money rating (0 - 10; average) for the property.
       - name: has_pool
+        data_type: BOOLEAN
         description: >-
           True if the property has a pool, else False.
       - name: has_hot_tub
+        data_type: BOOLEAN
         description: >-
           True if the property has a hot tub, else False.
       - name: has_aircon
+        data_type: BOOLEAN
         description: >-
           True if the property has air conditioning (AC), else False.
       - name: has_gym
+        data_type: BOOLEAN
         description: >-
           True if the property has a gym, else False.
       - name: has_kitchen
+        data_type: BOOLEAN
         description: >-
           True if the property has a kitchen, else False.
       - name: has_parking
+        data_type: BOOLEAN
         description: >-
           True if the property has parking, else False.
       - name: pets_allowed
+        data_type: BOOLEAN
         description: >-
           True if the property allows pets, else False.
       - name: amenities
+        data_type: STRING
         description: >-
           Amenities available at the property in Python dictionary format, i.e.,
           '{`key`: `val`}', where `key` is an amenity and `val` is a Boolean

@@ -7,50 +7,70 @@ models:
       product, aggregated from daily observations. Exported as a single Parquet
       file with internal metadata excluded. The database view reads the exported
       file.
+    data_tests:
+      - dbt_utils.equal_rowcount:
+          arguments:
+            compare_model: ref('monthly_observations')
     columns:
       - name: property_id
+        data_type: STRING
         description: >-
           Property ID.
+        data_tests:
+          - not_null
+          - dbt_utils.at_least_one
       - name: reporting_month
+        data_type: DATE
         description: >-
           Reporting month; the date represents the first calendar day of the
           month.
+        data_tests:
+          - not_null
       - name: revenue
+        data_type: DOUBLE
         description: >-
           Revenue (£) for `reporting_month`, including cleaning fees and
           excluding all other fees. Defaults to 0 when all values in the
           reporting period are null.
       - name: average_daily_revenue
+        data_type: DOUBLE
         description: >-
           Average daily revenue (£) over `reporting_month`, including cleaning
           fees and excluding all other fees. Only non-null revenue values are
           averaged. Defaults to 0 when all values in the reporting period are
           null.
       - name: cleaning_fee
+        data_type: DOUBLE
         description: >-
           Cleaning fee (£) levied over `reporting_month`. Defaults to 0 when all
           values in the reporting period are null.
       - name: occupancy_rate
+        data_type: DOUBLE
         description: >-
           Occupancy rate (fractional; 0.0 - 1.0) over `reporting_month`.
           Defaults to 0 when there are no active listing nights in the reporting
           period.
       - name: active_listing_nights
+        data_type: INTEGER
         description: >-
           Number of nights that the property was actively listed over
           `reporting_month`.
       - name: number_of_bookings
+        data_type: INTEGER
         description: >-
           Number of bookings for the property over `reporting_month`.
       - name: count_reservation_days
+        data_type: INTEGER
         description: >-
           Number of days that the property was reserved/booked over
           `reporting_month`.
       - name: count_available_days
+        data_type: INTEGER
         description: >-
           Number of days that the property was unreserved/available over
           `reporting_month`.
       - name: count_blocked_days
+        data_type: INTEGER
         description: >-
           Number of days that the property was blocked/unavailable over
           `reporting_month`.

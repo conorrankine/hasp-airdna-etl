@@ -20,6 +20,7 @@ models:
           Property ID.
         data_tests:
           - not_null
+          - dbt_utils.at_least_one
       - name: reporting_year
         description: >-
           Reporting year; the day represents the first calendar day of the year.

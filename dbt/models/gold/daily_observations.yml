@@ -12,6 +12,8 @@ models:
       - name: property_id
         description: >-
           Property ID.
+        data_tests:
+          - dbt_utils.at_least_one
       - name: date
         description: >-
           Date.

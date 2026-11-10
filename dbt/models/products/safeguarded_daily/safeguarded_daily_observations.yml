@@ -6,43 +6,64 @@ models:
       Daily property performance observations for the safeguarded daily product.
       Exported as a single Parquet file with internal metadata excluded. The
       database view reads the exported file.
+    data_tests:
+      - dbt_utils.equal_rowcount:
+          arguments:
+            compare_model: ref('daily_observations')
     columns:
       - name: reservation_id
+        data_type: STRING
         description: >-
           Reservation ID.
       - name: property_id
+        data_type: STRING
         description: >-
           Property ID.
+        data_tests:
+          - not_null
+          - dbt_utils.at_least_one
       - name: date
+        data_type: DATE
         description: >-
           Date.
+        data_tests:
+          - not_null
       - name: status
+        data_type: STRING
         description: >-
           Property status on `date` (one of {'A', 'R', 'B'} indicating the
           statuses 'available', 'reserved', and 'blocked').
       - name: active_listing_night
+        data_type: BOOLEAN
         description: >-
           True if the property was actively listed on `date`, else False.
       - name: booked_date
+        data_type: DATE
         description: >-
           Date that the booking was placed.
       - name: price
+        data_type: DOUBLE
         description: >-
           Price (£) on `date`.
       - name: cleaning_fee
+        data_type: DOUBLE
         description: >-
           Amortised cleaning fee (£) levied on `date`.
       - name: revenue
+        data_type: DOUBLE
         description: >-
           Revenue (£) on `date`.
       - name: guest_fee_percentage
+        data_type: DOUBLE
         description: >-
           Platform/service fee charged to the guest as a percentage of `price`
           on `date`.
       - name: host_fee_percentage
+        data_type: DOUBLE
         description: >-
           Platform/service fee charged to the host as a percentage of `revenue`
           on `date`.
       - name: percentage_discount_applied
+        data_type: DOUBLE
         description: >-
           Percentage discount applied to `price` on `date`.

@@ -25,6 +25,7 @@ models:
           Property ID.
         data_tests:
           - not_null
+          - dbt_utils.at_least_one
       - name: guest_id
         description: >-
           Guest ID.

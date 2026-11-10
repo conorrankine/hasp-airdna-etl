@@ -15,6 +15,7 @@ models:
         data_tests:
           - not_null
           - unique
+          - dbt_utils.at_least_one
       - name: host_id
         description: >-
           Host ID.
