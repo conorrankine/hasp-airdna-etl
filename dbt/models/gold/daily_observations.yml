@@ -7,61 +7,79 @@ models:
       tier data deliveries. Bronze- and silver-tier metadata are retained.
     columns:
       - name: reservation_id
+        data_type: VARCHAR
         description: >-
           Reservation ID.
       - name: property_id
+        data_type: VARCHAR
         description: >-
           Property ID.
         data_tests:
           - dbt_utils.at_least_one
       - name: date
+        data_type: DATE
         description: >-
           Date.
       - name: status
+        data_type: VARCHAR
         description: >-
           Property status on `date` (one of {'A', 'R', 'B'} indicating the
           statuses 'available', 'reserved', and 'blocked').
       - name: active_listing_night
+        data_type: BOOLEAN
         description: >-
           True if the property was actively listed on `date`, else False.
       - name: booked_date
+        data_type: DATE
         description: >-
           Date that the booking was placed.
       - name: price
+        data_type: DOUBLE
         description: >-
           Price (£) on `date`.
       - name: cleaning_fee
+        data_type: DOUBLE
         description: >-
           Amortised cleaning fee (£) levied on `date`.
       - name: revenue
+        data_type: DOUBLE
         description: >-
           Revenue (£) on `date`.
       - name: guest_fee_percentage
+        data_type: DOUBLE
         description: >-
           Platform/service fee charged to the guest as a percentage of `price`
           on `date`.
       - name: host_fee_percentage
+        data_type: DOUBLE
         description: >-
           Platform/service fee charged to the host as a percentage of `revenue`
           on `date`.
       - name: percentage_discount_applied
+        data_type: DOUBLE
         description: >-
           Percentage discount applied to `price` on `date`.
       - name: _airdna_source_file
+        data_type: VARCHAR
         description: >-
           Original data source filename.
       - name: _airdna_drop_month
+        data_type: VARCHAR
         description: >-
           Original data delivery month [YYYY-MM].
       - name: _airdna_bronze_run_id
+        data_type: VARCHAR
         description: >-
           dbt invocation identifier for the bronze tier build.
       - name: _airdna_bronze_ingested_at
+        data_type: TIMESTAMPTZ
         description: >-
           dbt invocation start timestamp for the bronze tier build.
       - name: _airdna_silver_run_id
+        data_type: VARCHAR
         description: >-
           dbt invocation identifier for the silver tier build.
       - name: _airdna_silver_built_at
+        data_type: TIMESTAMPTZ
         description: >-
           dbt invocation start timestamp for the silver tier build.

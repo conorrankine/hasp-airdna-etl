@@ -16,70 +16,91 @@ models:
               - review_id
     columns:
       - name: review_id
+        data_type: VARCHAR
         description: >-
           Review ID.
         data_tests:
           - not_null
       - name: property_id
+        data_type: VARCHAR
         description: >-
           Property ID.
         data_tests:
           - not_null
           - dbt_utils.at_least_one
       - name: guest_id
+        data_type: VARCHAR
         description: >-
           Guest ID.
       - name: review_date
+        data_type: DATE
         description: >-
           Date that the review was submitted.
       - name: review_rating
+        data_type: INTEGER
         description: >-
           Review rating/score (1 - 5).
       - name: review_highlight
+        data_type: VARCHAR
         description: >-
           Review highlight.
       - name: review_text
+        data_type: VARCHAR
         description: >-
           Review text (original language).
       - name: review_language_code
+        data_type: VARCHAR
         description: >-
           Review language code (original language).
       - name: review_text_translated
+        data_type: VARCHAR
         description: >-
           Review text (English).
       - name: guest_member_since
+        data_type: DATE
         description: >-
           Date that the reviewing guest registered their account.
       - name: guest_city
+        data_type: VARCHAR
         description: >-
           City of origin for the reviewing guest.
       - name: guest_state
+        data_type: VARCHAR
         description: >-
           State/region of origin for the reviewing guest.
       - name: guest_country
+        data_type: VARCHAR
         description: >-
           Country of origin for the reviewing guest.
       - name: _airdna_source_file
+        data_type: VARCHAR
         description: >-
           Original data source filename.
       - name: _airdna_drop_month
+        data_type: VARCHAR
         description: >-
           Original data delivery month [YYYY-MM].
       - name: _airdna_bronze_run_id
+        data_type: VARCHAR
         description: >-
           dbt invocation identifier for the bronze tier build.
       - name: _airdna_bronze_ingested_at
+        data_type: TIMESTAMPTZ
         description: >-
           dbt invocation start timestamp for the bronze tier build.
       - name: _airdna_silver_run_id
+        data_type: VARCHAR
         description: >-
           dbt invocation identifier for the silver tier build.
       - name: _airdna_silver_built_at
+        data_type: TIMESTAMPTZ
         description: >-
           dbt invocation start timestamp for the silver tier build.
       - name: _airdna_gold_run_id
+        data_type: VARCHAR
         description: >-
           dbt invocation identifier for the gold tier build.
       - name: _airdna_gold_built_at
+        data_type: TIMESTAMPTZ
         description: >-
           dbt invocation start timestamp for the gold tier build.

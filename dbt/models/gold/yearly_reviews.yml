@@ -16,37 +16,47 @@ models:
               - reporting_year
     columns:
       - name: property_id
+        data_type: VARCHAR
         description: >-
           Property ID.
         data_tests:
           - not_null
           - dbt_utils.at_least_one
       - name: reporting_year
+        data_type: DATE
         description: >-
           Reporting year; the day represents the first calendar day of the year.
         data_tests:
           - not_null
       - name: review_count
+        data_type: BIGINT
         description: >-
           Number of reviews submitted in `reporting_year`.
       - name: review_count_5_star
+        data_type: BIGINT
         description: >-
           Number of five-star reviews submitted in `reporting_year`.
       - name: review_count_4_star
+        data_type: BIGINT
         description: >-
           Number of four-star reviews submitted in `reporting_year`.
       - name: review_count_3_star
+        data_type: BIGINT
         description: >-
           Number of three-star reviews submitted in `reporting_year`.
       - name: review_count_2_star
+        data_type: BIGINT
         description: >-
           Number of two-star reviews submitted in `reporting_year`.
       - name: review_count_1_star
+        data_type: BIGINT
         description: >-
           Number of one-star reviews submitted in `reporting_year`.
       - name: _airdna_gold_run_id
+        data_type: VARCHAR
         description: >-
           dbt invocation identifier for the gold tier build.
       - name: _airdna_gold_built_at
+        data_type: TIMESTAMPTZ
         description: >-
           dbt invocation start timestamp for the gold tier build.
