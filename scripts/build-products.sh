@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-# Build and validate gold-tier tables, then export and validate all safeguarded
+# Build and validate gold-tier tables, then export and validate all
 # data products, stopping at the first failed build.
 # Requires `AIRDNA_DATA_ROOT` and `AIRDNA_DATABASE_PATH`.
 
@@ -25,6 +25,7 @@ uv run \
     --select path:models/gold
 
 mkdir -p -- \
+    "$AIRDNA_DATA_ROOT/products/open_lsoa_yearly_england_wales" \
     "$AIRDNA_DATA_ROOT/products/safeguarded_daily" \
     "$AIRDNA_DATA_ROOT/products/safeguarded_monthly" \
     "$AIRDNA_DATA_ROOT/products/safeguarded_yearly" \
