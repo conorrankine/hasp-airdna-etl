@@ -6,6 +6,8 @@ airdna_etl:
       path: '{{ env_var("AIRDNA_DATABASE_PATH") }}'
       schema: airdna
       threads: 1
+      extensions:
+        - spatial
       config_options:
         temp_directory: '{{ env_var("AIRDNA_DATABASE_PATH") }}.tmp'
       settings:
