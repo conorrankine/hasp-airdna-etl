@@ -1,0 +1,10 @@
+version: 2
+
+macros:
+  - name: validate_reporting_years
+    description: >-
+      Return validated inclusive reporting years as a dictionary with `start`
+      and `end` keys. Uses `reporting_start_year` (default 2015) and
+      `reporting_end_year` (default the last completed calendar year).
+      Raises a compiler error unless both are integers satisfying
+      1 <= start <= end <= 9998.

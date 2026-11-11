@@ -1,0 +1,10 @@
+version: 2
+
+models:
+  - name: year_end_properties
+    description: >-
+      Property information from the January silver-tier data delivery following
+      `reporting_end_year` (default the last completed calendar year). This
+      single snapshot supplies property attributes and coordinates for all
+      Open reporting years. All source fields and bronze- and silver-tier
+      metadata are retained; the January delivery must already be ingested.

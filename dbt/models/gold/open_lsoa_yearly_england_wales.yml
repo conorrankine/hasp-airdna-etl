@@ -1,0 +1,195 @@
+version: 2
+
+models:
+  - name: open_lsoa_yearly_england_wales
+    description: >-
+      Yearly property performance and review statistics by LSOA21 for England
+      and Wales, using daily-derived yearly observations, deduplicated yearly
+      review counts, and the January property delivery following
+      `reporting_end_year`. Includes every LSOA for every year from
+      `reporting_start_year` (default 2015) to `reporting_end_year` (default the
+      last completed calendar year). Descriptive metrics use active listings
+      only and are suppressed below 10 active listings or 10 stays; counts
+      remain visible and default to zero for empty areas. Property identifiers
+      and source metadata are omitted; gold-tier build metadata are appended.
+    columns:
+      - name: lsoa_code
+        data_type: VARCHAR
+        description: >-
+          LSOA21 code.
+      - name: lsoa_name
+        data_type: VARCHAR
+        description: >-
+          LSOA21 name.
+      - name: reporting_year
+        data_type: INTEGER
+        description: >-
+          Reporting calendar year.
+      - name: active_listing_count
+        data_type: INTEGER
+        description: >-
+          Number of properties with at least one active listing night in the
+          reporting year; remains visible below suppression thresholds.
+      - name: stay_count
+        data_type: INTEGER
+        description: >-
+          Sum of distinct non-null reservation counts per property in the
+          reporting year, including inactive properties; remains visible below
+          suppression thresholds.
+      - name: median_revenue
+        data_type: DOUBLE
+        description: >-
+          Median of annual property revenue (£), including cleaning fees among
+          active listings. Suppressed below either publication threshold.
+      - name: uq_revenue
+        data_type: DOUBLE
+        description: >-
+          Upper quartile of annual property revenue (£), including cleaning
+          fees among active listings. Suppressed below either publication
+          threshold.
+      - name: lq_revenue
+        data_type: DOUBLE
+        description: >-
+          Lower quartile of annual property revenue (£), including cleaning
+          fees among active listings. Suppressed below either publication
+          threshold.
+      - name: median_occupancy_rate
+        data_type: DOUBLE
+        description: >-
+          Median of annual property occupancy rate (fractional; 0.0 - 1.0)
+          among active listings. Suppressed below either publication
+          threshold.
+      - name: uq_occupancy_rate
+        data_type: DOUBLE
+        description: >-
+          Upper quartile of annual property occupancy rate (fractional; 0.0 -
+          1.0) among active listings. Suppressed below either publication
+          threshold.
+      - name: lq_occupancy_rate
+        data_type: DOUBLE
+        description: >-
+          Lower quartile of annual property occupancy rate (fractional; 0.0 -
+          1.0) among active listings. Suppressed below either publication
+          threshold.
+      - name: median_overall_rating
+        data_type: INTEGER
+        description: >-
+          Median of property overall rating from the January snapshot (0 -
+          100), rounded to an integer among active listings. Suppressed below
+          either publication threshold.
+      - name: uq_overall_rating
+        data_type: INTEGER
+        description: >-
+          Upper quartile of property overall rating from the January snapshot
+          (0 - 100), rounded to an integer among active listings. Suppressed
+          below either publication threshold.
+      - name: lq_overall_rating
+        data_type: INTEGER
+        description: >-
+          Lower quartile of property overall rating from the January snapshot
+          (0 - 100), rounded to an integer among active listings. Suppressed
+          below either publication threshold.
+      - name: median_review_count
+        data_type: INTEGER
+        description: >-
+          Median of annual property review count, including reviews without a
+          rating, rounded to an integer among active listings. Suppressed
+          below either publication threshold.
+      - name: uq_review_count
+        data_type: INTEGER
+        description: >-
+          Upper quartile of annual property review count, including reviews
+          without a rating, rounded to an integer among active listings.
+          Suppressed below either publication threshold.
+      - name: lq_review_count
+        data_type: INTEGER
+        description: >-
+          Lower quartile of annual property review count, including reviews
+          without a rating, rounded to an integer among active listings.
+          Suppressed below either publication threshold.
+      - name: proportion_entire_home
+        data_type: DOUBLE
+        description: >-
+          Proportion of active listings classified as entire home/apt in the
+          January snapshot. Missing classifications remain in the denominator.
+          Suppressed below either publication threshold.
+      - name: proportion_hotel_room
+        data_type: DOUBLE
+        description: >-
+          Proportion of active listings classified as hotel room in the
+          January snapshot. Missing classifications remain in the denominator.
+          Suppressed below either publication threshold.
+      - name: proportion_private_room
+        data_type: DOUBLE
+        description: >-
+          Proportion of active listings classified as private room in the
+          January snapshot. Missing classifications remain in the denominator.
+          Suppressed below either publication threshold.
+      - name: proportion_shared_room
+        data_type: DOUBLE
+        description: >-
+          Proportion of active listings classified as shared room in the
+          January snapshot. Missing classifications remain in the denominator.
+          Suppressed below either publication threshold.
+      - name: proportion_budget
+        data_type: DOUBLE
+        description: >-
+          Proportion of active listings classified as budget price tier in the
+          January snapshot. Missing classifications remain in the denominator.
+          Suppressed below either publication threshold.
+      - name: proportion_economy
+        data_type: DOUBLE
+        description: >-
+          Proportion of active listings classified as economy price tier in
+          the January snapshot. Missing classifications remain in the
+          denominator. Suppressed below either publication threshold.
+      - name: proportion_midscale
+        data_type: DOUBLE
+        description: >-
+          Proportion of active listings classified as midscale price tier in
+          the January snapshot. Missing classifications remain in the
+          denominator. Suppressed below either publication threshold.
+      - name: proportion_upscale
+        data_type: DOUBLE
+        description: >-
+          Proportion of active listings classified as upscale price tier in
+          the January snapshot. Missing classifications remain in the
+          denominator. Suppressed below either publication threshold.
+      - name: proportion_luxury
+        data_type: DOUBLE
+        description: >-
+          Proportion of active listings classified as luxury price tier in the
+          January snapshot. Missing classifications remain in the denominator.
+          Suppressed below either publication threshold.
+      - name: proportion_host_single
+        data_type: DOUBLE
+        description: >-
+          Proportion of active listings classified as host with 1 unit in the
+          January snapshot. Missing classifications remain in the denominator.
+          Suppressed below either publication threshold.
+      - name: proportion_host_small
+        data_type: DOUBLE
+        description: >-
+          Proportion of active listings classified as host with 2-5 units in
+          the January snapshot. Missing classifications remain in the
+          denominator. Suppressed below either publication threshold.
+      - name: proportion_host_medium
+        data_type: DOUBLE
+        description: >-
+          Proportion of active listings classified as host with 6-20 units in
+          the January snapshot. Missing classifications remain in the
+          denominator. Suppressed below either publication threshold.
+      - name: proportion_host_large
+        data_type: DOUBLE
+        description: >-
+          Proportion of active listings classified as host with 21+ units in
+          the January snapshot. Missing classifications remain in the
+          denominator. Suppressed below either publication threshold.
+      - name: _airdna_gold_run_id
+        data_type: VARCHAR
+        description: >-
+          dbt invocation identifier for the gold tier build.
+      - name: _airdna_gold_built_at
+        data_type: TIMESTAMPTZ
+        description: >-
+          dbt invocation start timestamp for the gold tier build.
