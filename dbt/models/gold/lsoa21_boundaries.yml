@@ -1,0 +1,34 @@
+version: 2
+
+models:
+  - name: lsoa21_boundaries
+    description: >-
+      LSOA21 boundaries for England and Wales (BFC V10), transformed from
+      EPSG:27700 (British National Grid) to EPSG:4326 (WGS84) for spatial
+      matching to property coordinates. Gold-tier build metadata are appended.
+    columns:
+      - name: lsoa_code
+        data_type: VARCHAR
+        description: >-
+          LSOA21 code.
+        data_tests:
+          - not_null
+          - unique
+          - dbt_utils.at_least_one
+      - name: lsoa_name
+        data_type: VARCHAR
+        description: >-
+          LSOA21 name.
+      - name: geometry
+        data_type: GEOMETRY
+        description: >-
+          LSOA21 boundary geometry in EPSG:4326, with longitude as X and
+          latitude as Y.
+      - name: _airdna_gold_run_id
+        data_type: VARCHAR
+        description: >-
+          dbt invocation identifier for the gold tier build.
+      - name: _airdna_gold_built_at
+        data_type: TIMESTAMPTZ
+        description: >-
+          dbt invocation start timestamp for the gold tier build.
