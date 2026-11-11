@@ -1,0 +1,18 @@
+version: 2
+
+sources:
+  - name: reference
+    description: >-
+      Reference data.
+    tables:
+      - name: lsoa_boundaries
+        description: >-
+          LSOA21 boundaries for England and Wales (BFC V10) in EPSG:27700
+          (British National Grid) format, supplied as a GeoPackage (.gpkg).
+        config:
+          meta:
+            external_location: >-
+              '{{ env_var("AIRDNA_DATA_ROOT").rstrip("/") ~
+              "/reference" ~
+              "/Lower_layer_Super_Output_Areas_December_2021_" ~
+              "Boundaries_EW_BFC_V10_-672099234420024429.gpkg" }}'
