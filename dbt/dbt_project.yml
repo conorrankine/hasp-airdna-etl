@@ -40,6 +40,8 @@ models:
       +options:
         compression: zstd
         use_tmp_file: true
+      open_lsoa_yearly_england_wales:
+        +schema: open_lsoa_yearly_england_wales
       safeguarded_daily:
         +schema: safeguarded_daily
       safeguarded_monthly:
