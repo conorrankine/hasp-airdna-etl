@@ -18,6 +18,41 @@ models:
             combination_of_columns:
               - lsoa_code
               - reporting_year
+      - dbt_utils.expression_is_true:
+          name: open_lsoa_yearly_england_wales_suppression
+          arguments:
+            expression: >-
+              (
+                COALESCE(active_listing_count, 0) >= 10
+                AND COALESCE(stay_count, 0) >= 10
+              )
+              OR COALESCE(
+                median_revenue,
+                uq_revenue,
+                lq_revenue,
+                median_occupancy_rate,
+                uq_occupancy_rate,
+                lq_occupancy_rate,
+                median_overall_rating,
+                uq_overall_rating,
+                lq_overall_rating,
+                median_review_count,
+                uq_review_count,
+                lq_review_count,
+                proportion_entire_home,
+                proportion_hotel_room,
+                proportion_private_room,
+                proportion_shared_room,
+                proportion_budget,
+                proportion_economy,
+                proportion_midscale,
+                proportion_upscale, 
+                proportion_luxury,
+                proportion_host_single,
+                proportion_host_small,
+                proportion_host_medium,
+                proportion_host_large
+              ) IS NULL
     columns:
       - name: lsoa_code
         data_type: VARCHAR
