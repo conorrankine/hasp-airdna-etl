@@ -1,3 +1,4 @@
+{{ config(pre_hook = "{{ validate_year_end_properties_exist() }}") }}
 {%- set reporting_years = validate_reporting_years() -%}
 {%- set reporting_start_year = reporting_years.start -%}
 {%- set reporting_end_year = reporting_years.end -%}

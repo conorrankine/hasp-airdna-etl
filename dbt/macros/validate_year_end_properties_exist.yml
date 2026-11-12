@@ -1,0 +1,8 @@
+version: 2
+
+macros:
+  - name: validate_year_end_properties_exist
+    description: >-
+      Return SQL that checks for silver-tier property rows from January
+      following `reporting_end_year`. Used as an Open gold model pre-hook;
+      raises a database error if the required delivery contains no rows.
