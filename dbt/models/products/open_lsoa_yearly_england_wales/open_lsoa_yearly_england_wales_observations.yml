@@ -7,11 +7,18 @@ models:
       and Wales, with disclosure suppression applied in the source gold table.
       Exported as a single Parquet file with internal metadata excluded. The
       database view reads the exported file.
+    data_tests:
+      - dbt_utils.equal_rowcount:
+          arguments:
+            compare_model: ref('open_lsoa_yearly_england_wales')
     columns:
       - name: lsoa_code
         data_type: STRING
         description: >-
           LSOA21 code.
+        data_tests:
+          - not_null
+          - dbt_utils.at_least_one
       - name: lsoa_name
         data_type: STRING
         description: >-
@@ -20,6 +27,8 @@ models:
         data_type: INTEGER
         description: >-
           Reporting calendar year.
+        data_tests:
+          - not_null
       - name: active_listing_count
         data_type: INTEGER
         description: >-
