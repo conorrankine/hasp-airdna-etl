@@ -12,11 +12,19 @@ models:
       only and are suppressed below 10 active listings or 10 stays; counts
       remain visible and default to zero for empty areas. Property identifiers
       and source metadata are omitted; gold-tier build metadata are appended.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - lsoa_code
+              - reporting_year
     columns:
       - name: lsoa_code
         data_type: VARCHAR
         description: >-
           LSOA21 code.
+        data_tests:
+          - not_null
       - name: lsoa_name
         data_type: VARCHAR
         description: >-
@@ -25,17 +33,34 @@ models:
         data_type: INTEGER
         description: >-
           Reporting calendar year.
+        data_tests:
+          - not_null
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: "{{ var('reporting_start_year', 2015) }}"
+                max_value: "{{ var('reporting_end_year', run_started_at.year - 1) }}"
+                inclusive: true
       - name: active_listing_count
         data_type: INTEGER
         description: >-
           Number of properties with at least one active listing night in the
           reporting year; remains visible below suppression thresholds.
+        data_tests:
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+                inclusive: true
       - name: stay_count
         data_type: INTEGER
         description: >-
           Sum of distinct non-null reservation counts per property in the
           reporting year, including inactive properties; remains visible below
           suppression thresholds.
+        data_tests:
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+                inclusive: true
       - name: median_revenue
         data_type: DOUBLE
         description: >-
@@ -59,132 +84,261 @@ models:
           Median of annual property occupancy rate (fractional; 0.0 - 1.0)
           among active listings. Suppressed below either publication
           threshold.
+        data_tests:
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+                max_value: 1
+                inclusive: true
       - name: uq_occupancy_rate
         data_type: DOUBLE
         description: >-
           Upper quartile of annual property occupancy rate (fractional; 0.0 -
           1.0) among active listings. Suppressed below either publication
           threshold.
+        data_tests:
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+                max_value: 1
+                inclusive: true
       - name: lq_occupancy_rate
         data_type: DOUBLE
         description: >-
           Lower quartile of annual property occupancy rate (fractional; 0.0 -
           1.0) among active listings. Suppressed below either publication
           threshold.
+        data_tests:
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+                max_value: 1
+                inclusive: true
       - name: median_overall_rating
         data_type: INTEGER
         description: >-
           Median of property overall rating from the January snapshot (0 -
           100), rounded to an integer among active listings. Suppressed below
           either publication threshold.
+        data_tests:
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+                max_value: 100
+                inclusive: true
       - name: uq_overall_rating
         data_type: INTEGER
         description: >-
           Upper quartile of property overall rating from the January snapshot
           (0 - 100), rounded to an integer among active listings. Suppressed
           below either publication threshold.
+        data_tests:
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+                max_value: 100
+                inclusive: true
       - name: lq_overall_rating
         data_type: INTEGER
         description: >-
           Lower quartile of property overall rating from the January snapshot
           (0 - 100), rounded to an integer among active listings. Suppressed
           below either publication threshold.
+        data_tests:
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+                max_value: 100
+                inclusive: true
       - name: median_review_count
         data_type: INTEGER
         description: >-
           Median of annual property review count, including reviews without a
           rating, rounded to an integer among active listings. Suppressed
           below either publication threshold.
+        data_tests:
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+                inclusive: true
       - name: uq_review_count
         data_type: INTEGER
         description: >-
           Upper quartile of annual property review count, including reviews
           without a rating, rounded to an integer among active listings.
           Suppressed below either publication threshold.
+        data_tests:
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+                inclusive: true
       - name: lq_review_count
         data_type: INTEGER
         description: >-
           Lower quartile of annual property review count, including reviews
           without a rating, rounded to an integer among active listings.
           Suppressed below either publication threshold.
+        data_tests:
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+                inclusive: true
       - name: proportion_entire_home
         data_type: DOUBLE
         description: >-
           Proportion of active listings classified as entire home/apt in the
           January snapshot. Missing classifications remain in the denominator.
           Suppressed below either publication threshold.
+        data_tests:
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+                max_value: 1
+                inclusive: true
       - name: proportion_hotel_room
         data_type: DOUBLE
         description: >-
           Proportion of active listings classified as hotel room in the
           January snapshot. Missing classifications remain in the denominator.
           Suppressed below either publication threshold.
+        data_tests:
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+                max_value: 1
+                inclusive: true
       - name: proportion_private_room
         data_type: DOUBLE
         description: >-
           Proportion of active listings classified as private room in the
           January snapshot. Missing classifications remain in the denominator.
           Suppressed below either publication threshold.
+        data_tests:
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+                max_value: 1
+                inclusive: true
       - name: proportion_shared_room
         data_type: DOUBLE
         description: >-
           Proportion of active listings classified as shared room in the
           January snapshot. Missing classifications remain in the denominator.
           Suppressed below either publication threshold.
+        data_tests:
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+                max_value: 1
+                inclusive: true
       - name: proportion_budget
         data_type: DOUBLE
         description: >-
           Proportion of active listings classified as budget price tier in the
           January snapshot. Missing classifications remain in the denominator.
           Suppressed below either publication threshold.
+        data_tests:
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+                max_value: 1
+                inclusive: true
       - name: proportion_economy
         data_type: DOUBLE
         description: >-
           Proportion of active listings classified as economy price tier in
           the January snapshot. Missing classifications remain in the
           denominator. Suppressed below either publication threshold.
+        data_tests:
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+                max_value: 1
+                inclusive: true
       - name: proportion_midscale
         data_type: DOUBLE
         description: >-
           Proportion of active listings classified as midscale price tier in
           the January snapshot. Missing classifications remain in the
           denominator. Suppressed below either publication threshold.
+        data_tests:
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+                max_value: 1
+                inclusive: true
       - name: proportion_upscale
         data_type: DOUBLE
         description: >-
           Proportion of active listings classified as upscale price tier in
           the January snapshot. Missing classifications remain in the
           denominator. Suppressed below either publication threshold.
+        data_tests:
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+                max_value: 1
+                inclusive: true
       - name: proportion_luxury
         data_type: DOUBLE
         description: >-
           Proportion of active listings classified as luxury price tier in the
           January snapshot. Missing classifications remain in the denominator.
           Suppressed below either publication threshold.
+        data_tests:
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+                max_value: 1
+                inclusive: true
       - name: proportion_host_single
         data_type: DOUBLE
         description: >-
           Proportion of active listings classified as host with 1 unit in the
           January snapshot. Missing classifications remain in the denominator.
           Suppressed below either publication threshold.
+        data_tests:
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+                max_value: 1
+                inclusive: true
       - name: proportion_host_small
         data_type: DOUBLE
         description: >-
           Proportion of active listings classified as host with 2-5 units in
           the January snapshot. Missing classifications remain in the
           denominator. Suppressed below either publication threshold.
+        data_tests:
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+                max_value: 1
+                inclusive: true
       - name: proportion_host_medium
         data_type: DOUBLE
         description: >-
           Proportion of active listings classified as host with 6-20 units in
           the January snapshot. Missing classifications remain in the
           denominator. Suppressed below either publication threshold.
+        data_tests:
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+                max_value: 1
+                inclusive: true
       - name: proportion_host_large
         data_type: DOUBLE
         description: >-
           Proportion of active listings classified as host with 21+ units in
           the January snapshot. Missing classifications remain in the
           denominator. Suppressed below either publication threshold.
+        data_tests:
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+                max_value: 1
+                inclusive: true
       - name: _airdna_gold_run_id
         data_type: VARCHAR
         description: >-
