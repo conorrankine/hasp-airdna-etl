@@ -1,4 +1,11 @@
 {%- set delivery_month = var('delivery_month', none) -%}
+{%- set bronze_properties = ref('bronze_properties') -%}
+{%- set columns = (
+    adapter.get_columns_in_relation(bronze_properties)
+    | map(attribute = 'name')
+    | map('lower')
+    | list
+) if execute else [] -%}
 {{ config(alias = 'properties') }}
 
 SELECT
@@ -9,6 +16,9 @@ SELECT
     {{ hash_prefix('host_id') }} || COALESCE(
       'abnb_' || NULLIF(TRIM(airbnb_host_id), ''),
       'vrbo_' || NULLIF(TRIM(vrbo_host_id), '')
+      {% if 'booking_host_id' in columns %}
+      , 'booking_' || NULLIF(TRIM(booking_host_id), '')
+      {% endif %}
     )
   ) AS host_id,
   CAST(NULLIF(TRIM(created_date), '') AS DATE)
@@ -133,5 +143,5 @@ SELECT
     AS _airdna_silver_run_id,
   '{{ run_started_at.isoformat() }}' :: TIMESTAMPTZ
     AS _airdna_silver_built_at
-FROM {{ ref('bronze_properties') }}
+FROM {{ bronze_properties }}
 WHERE _airdna_drop_month = '{{ delivery_month }}'
