@@ -57,17 +57,17 @@ models:
       - name: lsoa_code
         data_type: VARCHAR
         description: >-
-          LSOA21 code.
+          Lower layer super output area (LSOA; 2021) code.
         data_tests:
           - not_null
       - name: lsoa_name
         data_type: VARCHAR
         description: >-
-          LSOA21 name.
+          Lower layer super output area (LSOA; 2021) name.
       - name: reporting_year
         data_type: INTEGER
         description: >-
-          Reporting calendar year.
+          Reporting year.
         data_tests:
           - not_null
           - dbt_utils.accepted_range:
@@ -78,8 +78,10 @@ models:
       - name: active_listing_count
         data_type: INTEGER
         description: >-
-          Number of properties with at least one active listing night in the
-          reporting year; remains visible below suppression thresholds.
+          Count of active short-term rental listings in `lsoa_code` during
+          `reporting_year`. An active short-term rental listing is classified as
+          a listing having at least one active (booked or available) listing
+          night during `reporting_year`.
         data_tests:
           - dbt_utils.accepted_range:
               arguments:
@@ -88,9 +90,9 @@ models:
       - name: stay_count
         data_type: INTEGER
         description: >-
-          Sum of distinct non-null reservation counts per property in the
-          reporting year, including inactive properties; remains visible below
-          suppression thresholds.
+          Count of the number of guest stays in `lsoa_code` during
+          `reporting_year`. The number of guest stays is equivalent to the count
+          of distinct reservations.
         data_tests:
           - dbt_utils.accepted_range:
               arguments:
@@ -99,26 +101,26 @@ models:
       - name: median_revenue
         data_type: DOUBLE
         description: >-
-          Median of annual property revenue (£), including cleaning fees among
-          active listings. Suppressed below either publication threshold.
+          Median revenue (£) for short-term rentals in `lsoa_code` during
+          `reporting_year`, including cleaning fees and excluding all other
+          fees.
       - name: uq_revenue
         data_type: DOUBLE
         description: >-
-          Upper quartile of annual property revenue (£), including cleaning
-          fees among active listings. Suppressed below either publication
-          threshold.
+          Upper quantile (UQ; 75th percentile) of the revenue (£) for short-term
+          rentals in `lsoa_code` during `reporting_year`, including cleaning
+          fees and excluding all other fees.
       - name: lq_revenue
         data_type: DOUBLE
         description: >-
-          Lower quartile of annual property revenue (£), including cleaning
-          fees among active listings. Suppressed below either publication
-          threshold.
+          Lower quantile (LQ; 25th percentile) of the revenue (£) for short-term
+          rentals in `lsoa_code` during `reporting_year`, including cleaning
+          fees and excluding all other fees.
       - name: median_occupancy_rate
         data_type: DOUBLE
         description: >-
-          Median of annual property occupancy rate (fractional; 0.0 - 1.0)
-          among active listings. Suppressed below either publication
-          threshold.
+          Median occupancy rate (fractional; 0.0 - 1.0) for short-term rentals
+          in `lsoa_code` during `reporting_year`.
         data_tests:
           - dbt_utils.accepted_range:
               arguments:
@@ -128,9 +130,9 @@ models:
       - name: uq_occupancy_rate
         data_type: DOUBLE
         description: >-
-          Upper quartile of annual property occupancy rate (fractional; 0.0 -
-          1.0) among active listings. Suppressed below either publication
-          threshold.
+          Upper quantile (UQ; 75th percentile) of the occupancy rate
+          (fractional; 0.0 - 1.0) for short-term rentals in `lsoa_code` during
+          `reporting_year`.
         data_tests:
           - dbt_utils.accepted_range:
               arguments:
@@ -140,9 +142,9 @@ models:
       - name: lq_occupancy_rate
         data_type: DOUBLE
         description: >-
-          Lower quartile of annual property occupancy rate (fractional; 0.0 -
-          1.0) among active listings. Suppressed below either publication
-          threshold.
+          Lower quantile (LQ; 25th percentile) of the occupancy rate
+          (fractional; 0.0 - 1.0) for short-term rentals in `lsoa_code` during
+          `reporting_year`.
         data_tests:
           - dbt_utils.accepted_range:
               arguments:
@@ -152,9 +154,10 @@ models:
       - name: median_overall_rating
         data_type: INTEGER
         description: >-
-          Median of property overall rating from the January snapshot (0 -
-          100), rounded to an integer among active listings. Suppressed below
-          either publication threshold.
+          Median overall rating (0 - 100; per-property rating average) for
+          short-term rentals in `lsoa_code` during `reporting_year`. Uses
+          overall ratings at year end of the final reporting year. Rounded to an
+          integer value.
         data_tests:
           - dbt_utils.accepted_range:
               arguments:
@@ -164,9 +167,10 @@ models:
       - name: uq_overall_rating
         data_type: INTEGER
         description: >-
-          Upper quartile of property overall rating from the January snapshot
-          (0 - 100), rounded to an integer among active listings. Suppressed
-          below either publication threshold.
+          Upper quantile (UQ; 75th percentile) of overall ratings (0 - 100;
+          per-property rating average) for short-term rentals in `lsoa_code`
+          during `reporting_year`. Uses overall ratings at year end of the final
+          reporting year. Rounded to an integer value.
         data_tests:
           - dbt_utils.accepted_range:
               arguments:
@@ -176,9 +180,10 @@ models:
       - name: lq_overall_rating
         data_type: INTEGER
         description: >-
-          Lower quartile of property overall rating from the January snapshot
-          (0 - 100), rounded to an integer among active listings. Suppressed
-          below either publication threshold.
+          Lower quantile (LQ; 25th percentile) of overall ratings (0 - 100;
+          per-property rating average) for short-term rentals in `lsoa_code`
+          during `reporting_year`. Uses overall ratings at year end of the final
+          reporting year. Rounded to an integer value.
         data_tests:
           - dbt_utils.accepted_range:
               arguments:
@@ -188,9 +193,8 @@ models:
       - name: median_review_count
         data_type: INTEGER
         description: >-
-          Median of annual property review count, including reviews without a
-          rating, rounded to an integer among active listings. Suppressed
-          below either publication threshold.
+          Median review count for short-term rentals in `lsoa_code` during
+          `reporting_year`. Rounded to an integer value.
         data_tests:
           - dbt_utils.accepted_range:
               arguments:
@@ -199,9 +203,9 @@ models:
       - name: uq_review_count
         data_type: INTEGER
         description: >-
-          Upper quartile of annual property review count, including reviews
-          without a rating, rounded to an integer among active listings.
-          Suppressed below either publication threshold.
+          Upper quantile (UQ; 75th percentile) of review counts for short-term
+          rentals in `lsoa_code` during `reporting_year`. Rounded to an integer
+          value.
         data_tests:
           - dbt_utils.accepted_range:
               arguments:
@@ -210,9 +214,9 @@ models:
       - name: lq_review_count
         data_type: INTEGER
         description: >-
-          Lower quartile of annual property review count, including reviews
-          without a rating, rounded to an integer among active listings.
-          Suppressed below either publication threshold.
+          Lower quantile (LQ; 25th percentile) of review counts for short-term
+          rentals in `lsoa_code` during `reporting_year`. Rounded to an integer
+          value.
         data_tests:
           - dbt_utils.accepted_range:
               arguments:
@@ -221,9 +225,11 @@ models:
       - name: proportion_entire_home
         data_type: DOUBLE
         description: >-
-          Proportion of active listings classified as entire home/apt in the
-          January snapshot. Missing classifications remain in the denominator.
-          Suppressed below either publication threshold.
+          Proportion of short-term rentals in `lsoa_code` during
+          `reporting_year` classified as an entire home/property. Uses
+          classifications at year end of the final reporting year. Short-term
+          rentals that are missing classifications are included in the
+          proportion denominator.
         data_tests:
           - dbt_utils.accepted_range:
               arguments:
@@ -233,9 +239,10 @@ models:
       - name: proportion_hotel_room
         data_type: DOUBLE
         description: >-
-          Proportion of active listings classified as hotel room in the
-          January snapshot. Missing classifications remain in the denominator.
-          Suppressed below either publication threshold.
+          Proportion of short-term rentals in `lsoa_code` during
+          `reporting_year` classified as hotel rooms. Uses classifications at
+          year end of the final reporting year. Short-term rentals that are
+          missing classifications are included in the proportion denominator.
         data_tests:
           - dbt_utils.accepted_range:
               arguments:
@@ -245,9 +252,10 @@ models:
       - name: proportion_private_room
         data_type: DOUBLE
         description: >-
-          Proportion of active listings classified as private room in the
-          January snapshot. Missing classifications remain in the denominator.
-          Suppressed below either publication threshold.
+          Proportion of short-term rentals in `lsoa_code` during
+          `reporting_year` classified as private rooms. Uses classifications at
+          year end of the final reporting year. Short-term rentals that are
+          missing classifications are included in the proportion denominator.
         data_tests:
           - dbt_utils.accepted_range:
               arguments:
@@ -257,9 +265,10 @@ models:
       - name: proportion_shared_room
         data_type: DOUBLE
         description: >-
-          Proportion of active listings classified as shared room in the
-          January snapshot. Missing classifications remain in the denominator.
-          Suppressed below either publication threshold.
+          Proportion of short-term rentals in `lsoa_code` during
+          `reporting_year` classified as shared rooms. Uses classifications at
+          year end of the final reporting year. Short-term rentals that are
+          missing classifications are included in the proportion denominator.
         data_tests:
           - dbt_utils.accepted_range:
               arguments:
@@ -269,9 +278,10 @@ models:
       - name: proportion_budget
         data_type: DOUBLE
         description: >-
-          Proportion of active listings classified as budget price tier in the
-          January snapshot. Missing classifications remain in the denominator.
-          Suppressed below either publication threshold.
+          Proportion of short-term rentals in `lsoa_code` during
+          `reporting_year` classified as budget rentals. Uses classifications at
+          year end of the final reporting year. Short-term rentals that are
+          missing classifications are included in the proportion denominator.
         data_tests:
           - dbt_utils.accepted_range:
               arguments:
@@ -281,9 +291,10 @@ models:
       - name: proportion_economy
         data_type: DOUBLE
         description: >-
-          Proportion of active listings classified as economy price tier in
-          the January snapshot. Missing classifications remain in the
-          denominator. Suppressed below either publication threshold.
+          Proportion of short-term rentals in `lsoa_code` during
+          `reporting_year` classified as economy rentals. Uses classifications
+          at year end of the final reporting year. Short-term rentals that are
+          missing classifications are included in the proportion denominator.
         data_tests:
           - dbt_utils.accepted_range:
               arguments:
@@ -293,9 +304,10 @@ models:
       - name: proportion_midscale
         data_type: DOUBLE
         description: >-
-          Proportion of active listings classified as midscale price tier in
-          the January snapshot. Missing classifications remain in the
-          denominator. Suppressed below either publication threshold.
+          Proportion of short-term rentals in `lsoa_code` during
+          `reporting_year` classified as midscale rentals. Uses classifications
+          at year end of the final reporting year. Short-term rentals that are
+          missing classifications are included in the proportion denominator.
         data_tests:
           - dbt_utils.accepted_range:
               arguments:
@@ -305,9 +317,10 @@ models:
       - name: proportion_upscale
         data_type: DOUBLE
         description: >-
-          Proportion of active listings classified as upscale price tier in
-          the January snapshot. Missing classifications remain in the
-          denominator. Suppressed below either publication threshold.
+          Proportion of short-term rentals in `lsoa_code` during
+          `reporting_year` classified as upscale rentals. Uses classifications
+          at year end of the final reporting year. Short-term rentals that are
+          missing classifications are included in the proportion denominator.
         data_tests:
           - dbt_utils.accepted_range:
               arguments:
@@ -317,9 +330,10 @@ models:
       - name: proportion_luxury
         data_type: DOUBLE
         description: >-
-          Proportion of active listings classified as luxury price tier in the
-          January snapshot. Missing classifications remain in the denominator.
-          Suppressed below either publication threshold.
+          Proportion of short-term rentals in `lsoa_code` during
+          `reporting_year` classified as luxury rentals. Uses classifications at
+          year end of the final reporting year. Short-term rentals that are
+          missing classifications are included in the proportion denominator.
         data_tests:
           - dbt_utils.accepted_range:
               arguments:
@@ -329,9 +343,11 @@ models:
       - name: proportion_host_single
         data_type: DOUBLE
         description: >-
-          Proportion of active listings classified as host with 1 unit in the
-          January snapshot. Missing classifications remain in the denominator.
-          Suppressed below either publication threshold.
+          Proportion of short-term rentals in `lsoa_code` during
+          `reporting_year` managed by a host operating a single unit. Uses
+          host-size classifications at year end of the final reporting year.
+          Short-term rentals that are missing host-size classifications are
+          included in the proportion denominator.
         data_tests:
           - dbt_utils.accepted_range:
               arguments:
@@ -341,9 +357,11 @@ models:
       - name: proportion_host_small
         data_type: DOUBLE
         description: >-
-          Proportion of active listings classified as host with 2-5 units in
-          the January snapshot. Missing classifications remain in the
-          denominator. Suppressed below either publication threshold.
+          Proportion of short-term rentals in `lsoa_code` during
+          `reporting_year` managed by a (small) host operating 2-5 units. Uses
+          host-size classifications at year end of the final reporting year.
+          Short-term rentals that are missing host-size classifications are
+          included in the proportion denominator.
         data_tests:
           - dbt_utils.accepted_range:
               arguments:
@@ -353,9 +371,11 @@ models:
       - name: proportion_host_medium
         data_type: DOUBLE
         description: >-
-          Proportion of active listings classified as host with 6-20 units in
-          the January snapshot. Missing classifications remain in the
-          denominator. Suppressed below either publication threshold.
+          Proportion of short-term rentals in `lsoa_code` during
+          `reporting_year` managed by a (medium) host operating 6-20 units. Uses
+          host-size classifications at year end of the final reporting year.
+          Short-term rentals that are missing host-size classifications are
+          included in the proportion denominator.
         data_tests:
           - dbt_utils.accepted_range:
               arguments:
@@ -365,9 +385,11 @@ models:
       - name: proportion_host_large
         data_type: DOUBLE
         description: >-
-          Proportion of active listings classified as host with 21+ units in
-          the January snapshot. Missing classifications remain in the
-          denominator. Suppressed below either publication threshold.
+          Proportion of short-term rentals in `lsoa_code` during
+          `reporting_year` managed by a (large) host operating 21+ units. Uses
+          host-size classifications at year end of the final reporting year.
+          Short-term rentals that are missing host-size classifications are
+          included in the proportion denominator.
         data_tests:
           - dbt_utils.accepted_range:
               arguments:
