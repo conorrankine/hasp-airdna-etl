@@ -22,7 +22,8 @@ uv run \
     --project "$project_root" dbt build \
     --project-dir "$project_root/dbt" \
     --profiles-dir "$project_root/dbt" \
-    --select path:models/gold
+    --select path:models/gold \
+    --indirect-selection buildable
 
 mkdir -p -- \
     "$AIRDNA_DATA_ROOT/products/open_lsoa_yearly_england_wales" \
@@ -35,4 +36,5 @@ uv run \
     --project "$project_root" dbt build \
     --project-dir "$project_root/dbt" \
     --profiles-dir "$project_root/dbt" \
-    --select path:models/products
+    --select path:models/products \
+    --indirect-selection buildable
