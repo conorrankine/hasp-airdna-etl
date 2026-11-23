@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 
-# Build and validate gold-tier tables, then export and validate all
-# data products, stopping at the first failed build.
+# Build and validate gold-tier tables and a new product release, then publish
+# it through products/current only after all exports and checks succeed.
+# Releases are retained under products/releases for manual cleanup.
 # Requires `AIRDNA_DATA_ROOT` and `AIRDNA_DATABASE_PATH`.
 
 set -euo pipefail
@@ -25,16 +26,24 @@ uv run \
     --select path:models/gold \
     --indirect-selection buildable
 
-mkdir -p -- \
-    "$AIRDNA_DATA_ROOT/products/open_lsoa_yearly_england_wales" \
-    "$AIRDNA_DATA_ROOT/products/safeguarded_daily" \
-    "$AIRDNA_DATA_ROOT/products/safeguarded_monthly" \
-    "$AIRDNA_DATA_ROOT/products/safeguarded_yearly" \
-    "$AIRDNA_DATA_ROOT/products/safeguarded_review_text"
+products_directory="${AIRDNA_DATA_ROOT%/}/products"
+mkdir -p -- "$products_directory/releases"
+release_directory="$(mktemp -d \
+    "$products_directory/releases/$(date -u +%Y%m%dT%H%M%SZ).XXXXXX")"
 
-uv run \
+mkdir -p -- \
+    "$release_directory/open_lsoa_yearly_england_wales" \
+    "$release_directory/safeguarded_daily" \
+    "$release_directory/safeguarded_monthly" \
+    "$release_directory/safeguarded_yearly" \
+    "$release_directory/safeguarded_review_text"
+
+AIRDNA_PRODUCT_ROOT="$release_directory" uv run \
     --project "$project_root" dbt build \
     --project-dir "$project_root/dbt" \
     --profiles-dir "$project_root/dbt" \
     --select path:models/products \
     --indirect-selection buildable
+
+ln -sfn "releases/${release_directory##*/}" "$products_directory/current"
+printf 'Published products: %s\n' "$products_directory/current"

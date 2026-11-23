@@ -1,7 +1,9 @@
 {{ config(
     alias = 'properties',
-    location = env_var('AIRDNA_DATA_ROOT').rstrip('/')
-        ~ '/products'
+    location = env_var(
+        'AIRDNA_PRODUCT_ROOT',
+        env_var('AIRDNA_DATA_ROOT').rstrip('/') ~ '/products'
+    ).rstrip('/')
         ~ '/safeguarded_daily'
         ~ '/properties.parquet'
 ) }}

@@ -1,7 +1,9 @@
 {{ config(
     alias = 'observations',
-    location = env_var('AIRDNA_DATA_ROOT').rstrip('/')
-        ~ '/products'
+    location = env_var(
+        'AIRDNA_PRODUCT_ROOT',
+        env_var('AIRDNA_DATA_ROOT').rstrip('/') ~ '/products'
+    ).rstrip('/')
         ~ '/open_lsoa_yearly_england_wales'
         ~ '/observations.parquet'
 ) }}
