@@ -27,10 +27,18 @@ models:
           Property ID.
         data_tests:
           - not_null
-      - name: host_id
+      - name: airbnb_host_id
         data_type: VARCHAR
         description: >-
-          Host ID.
+          Pseudonymised Airbnb host ID.
+      - name: vrbo_host_id
+        data_type: VARCHAR
+        description: >-
+          Pseudonymised Vrbo host ID.
+      - name: booking_host_id
+        data_type: VARCHAR
+        description: >-
+          Pseudonymised Booking.com host ID.
       - name: created_date
         data_type: DATE
         description: >-
@@ -78,6 +86,10 @@ models:
                   - 'B&B'
                   - 'Hotel/Hostel'
                   - 'Unique'
+      - name: property_manager
+        data_type: VARCHAR
+        description: >-
+          Property manager.
       - name: host_type
         data_type: VARCHAR
         description: >-

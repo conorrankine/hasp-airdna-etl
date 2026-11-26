@@ -13,14 +13,18 @@ SELECT
     {{ hash_prefix('property_id') }} || NULLIF(TRIM(property_id), '')
   ) AS property_id,
   MD5(
-    {{ hash_prefix('host_id') }} || COALESCE(
-      'abnb_' || NULLIF(TRIM(airbnb_host_id), ''),
-      'vrbo_' || NULLIF(TRIM(vrbo_host_id), '')
-      {% if 'booking_host_id' in columns %}
-      , 'booking_' || NULLIF(TRIM(booking_host_id), '')
-      {% endif %}
-    )
-  ) AS host_id,
+    {{ hash_prefix('airbnb_host_id') }} || NULLIF(TRIM(airbnb_host_id), '')
+  ) AS airbnb_host_id,
+  MD5(
+    {{ hash_prefix('vrbo_host_id') }} || NULLIF(TRIM(vrbo_host_id), '')
+  ) AS vrbo_host_id,
+  {% if 'booking_host_id' in columns %}
+    MD5(
+      {{ hash_prefix('booking_host_id') }} || NULLIF(TRIM(booking_host_id), '')
+    ) AS booking_host_id,
+  {% else %}
+    NULL :: VARCHAR AS booking_host_id,
+  {% endif %}
   CAST(NULLIF(TRIM(created_date), '') AS DATE)
     AS created_date,
   CAST(NULLIF(TRIM(last_scraped_date), '') AS DATE)
@@ -35,6 +39,8 @@ SELECT
     AS property_type,
   NULLIF(TRIM(real_estate_property_type), '') :: VARCHAR
     AS real_estate_property_type,
+  NULLIF(TRIM(property_manager), '') :: VARCHAR
+    AS property_manager,
   NULLIF(TRIM(host_type), '') :: VARCHAR
     AS host_type,
   NULLIF(TRIM(country), '') :: VARCHAR

@@ -17,10 +17,18 @@ models:
           - not_null
           - unique
           - dbt_utils.at_least_one
-      - name: host_id
+      - name: airbnb_host_id
         data_type: VARCHAR
         description: >-
-          Host ID.
+          Pseudonymised Airbnb host ID.
+      - name: vrbo_host_id
+        data_type: VARCHAR
+        description: >-
+          Pseudonymised Vrbo host ID.
+      - name: booking_host_id
+        data_type: VARCHAR
+        description: >-
+          Pseudonymised Booking.com host ID.
       - name: created_date
         data_type: DATE
         description: >-
@@ -51,6 +59,10 @@ models:
         description: >-
           Real estate property type (one of {'House/villa', 'Apt/Condo/Loft',
           'B&B', 'Hotel/Hostel', 'Unique'}).
+      - name: property_manager
+        data_type: VARCHAR
+        description: >-
+          Property manager.
       - name: host_type
         data_type: VARCHAR
         description: >-

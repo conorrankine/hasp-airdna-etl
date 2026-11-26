@@ -10,7 +10,9 @@
 
 SELECT
   property_id,
-  host_id,
+  airbnb_host_id,
+  vrbo_host_id,
+  booking_host_id,
   created_date,
   last_scraped_date,
   last_calendar_update,
@@ -18,6 +20,7 @@ SELECT
   listing_type,
   property_type,
   real_estate_property_type,
+  property_manager,
   host_type,
   country,
   state,
