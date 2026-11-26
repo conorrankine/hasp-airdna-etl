@@ -16,3 +16,13 @@ sources:
               "/reference" ~
               "/Lower_layer_Super_Output_Areas_December_2021_" ~
               "Boundaries_EW_BFC_V10_-672099234420024429.gpkg" }}'
+      - name: datazone_boundaries
+        description: >-
+          DZ22 boundaries for Scotland in EPSG:27700 (British National Grid)
+          format, supplied as a GeoPackage (.gpkg).
+        config:
+          meta:
+            external_location: >-
+              '{{ env_var("AIRDNA_DATA_ROOT").rstrip("/") ~
+              "/reference" ~
+              "/SG_Datazone_2022_V2024-12-16.gpkg" }}'
