@@ -1,6 +1,6 @@
 SELECT
-  LSOA21CD AS lsoa_code,
-  LSOA21NM AS lsoa_name,
+  CODE AS lsoa_code,
+  NAME AS lsoa_name,
   ST_TRANSFORM(
     SHAPE, 'EPSG:27700', 'EPSG:4326', always_xy := true
   ) AS geometry,

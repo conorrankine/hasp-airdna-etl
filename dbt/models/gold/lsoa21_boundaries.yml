@@ -3,9 +3,10 @@ version: 2
 models:
   - name: lsoa21_boundaries
     description: >-
-      LSOA21 boundaries for England and Wales (BFC V10), transformed from
-      EPSG:27700 (British National Grid) to EPSG:4326 (WGS84) for spatial
-      matching to property coordinates. Gold-tier build metadata are appended.
+      LSOA21 boundaries for England and Wales (BFE) transformed from EPSG:27700
+      (British National Grid) to EPSG:4326 (WGS84) for spatial matching to
+      property longitude and latitude coordinates. Gold-tier build metadata are
+      appended.
     columns:
       - name: lsoa_code
         data_type: VARCHAR
