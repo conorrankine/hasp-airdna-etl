@@ -25,11 +25,11 @@ models:
       - name: reservation_id
         data_type: VARCHAR
         description: >-
-          Reservation ID.
+          Pseudonymised reservation ID.
       - name: property_id
         data_type: VARCHAR
         description: >-
-          Property ID.
+          Pseudonymised property ID.
         data_tests:
           - not_null
       - name: date

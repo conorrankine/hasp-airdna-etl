@@ -15,7 +15,7 @@ models:
       - name: property_id
         data_type: STRING
         description: >-
-          Property ID.
+          Pseudonymised property ID.
         data_tests:
           - not_null
           - dbt_utils.at_least_one

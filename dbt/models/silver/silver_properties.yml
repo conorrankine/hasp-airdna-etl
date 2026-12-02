@@ -24,7 +24,7 @@ models:
       - name: property_id
         data_type: VARCHAR
         description: >-
-          Property ID.
+          Pseudonymised property ID.
         data_tests:
           - not_null
       - name: airbnb_host_id

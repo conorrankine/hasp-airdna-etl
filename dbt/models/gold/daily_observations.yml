@@ -9,11 +9,11 @@ models:
       - name: reservation_id
         data_type: VARCHAR
         description: >-
-          Reservation ID.
+          Pseudonymised reservation ID.
       - name: property_id
         data_type: VARCHAR
         description: >-
-          Property ID.
+          Pseudonymised property ID.
         data_tests:
           - dbt_utils.at_least_one
       - name: date

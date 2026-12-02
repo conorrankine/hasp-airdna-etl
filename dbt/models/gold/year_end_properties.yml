@@ -12,7 +12,7 @@ models:
       - name: property_id
         data_type: VARCHAR
         description: >-
-          Property ID.
+          Pseudonymised property ID.
       - name: airbnb_host_id
         data_type: VARCHAR
         description: >-
