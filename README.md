@@ -13,6 +13,7 @@ Work with the results in DuckDB, or pick up the published Safeguarded (Tier II) 
 - [Data Layout](#-data-layout)
 - [Monthly Workflow](#-monthly-workflow)
 - [Validation and Recovery](#-validation-and-recovery)
+- [Maintenance](#-maintenance)
 - [Licence](#️-licence)
 
 ## 🧰 Pipeline Overview
@@ -178,15 +179,29 @@ For a complete, clean rebuild, load all data deliveries sequentially into a new 
 
 ### Restoring a Published Data Product Release
 
-If building the gold layer or exporting a data product fails, the published data product release remains unchanged; in the latter case, the failed release directory is left available for inspection. Take a look, fix the issue, then rerun [build-products.sh](scripts/build-products.sh). Internal gold layer and data product export views in the database may already have changed, though: `current` identifies the published Parquet snapshot, not a transactional snapshot of the database.
+If building the gold layer or exporting a data product fails, the published release remains unchanged; in the latter case, the failed release directory is left available for inspection. Take a look, fix the issue, then rerun [build-products.sh](scripts/build-products.sh). Internal gold layer and data product export views in the database may already have changed, though: `current` identifies the published Parquet snapshot, not a transactional snapshot of the database.
 
-If you need to return to an older publication, check that the chosen data product release is complete and point `current` back to it:
+If you need to return to an older publication, check that the chosen release is complete and point `current` back to it:
 
 ```bash
 ln -sfn 'releases/<release-name>' "$AIRDNA_DATA_ROOT/products/current"
 ```
 
 This selects the published Parquet files, while database tables and internal gold layer and data product export views keep their existing state.
+
+## 🧹 Maintenance
+
+### Release Cleanup
+
+Keep the release(s) you need and clear out the rest manually. After a successful data product export, check `products/releases/` for deprecated and failed releases. Keep the target of `current`, any releases still in use, and a previous release if you'd like a rollback option.
+
+Wait to verify a successful data product export before clearing failed releases, and remember that data product export views in the database can still point at their files after a failed run.
+
+### Memory Management and Spill Space
+
+DuckDB spills to `${AIRDNA_DATABASE_PATH}.tmp` with a configured allowance of `64GB`. Budget disk space for the database, spill, existing releases, and the new release.
+
+The default memory limit is shared across DuckDB's four threads; it isn't a separate allowance for each thread. dbt runs one model at a time. Spill files can remain until the dbt connection/process exits: do not remove spill files belonging to an active run.
 
 ## 🗒️ Licence
 
