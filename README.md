@@ -12,6 +12,7 @@ Work with the results in DuckDB, or pick up the published Safeguarded (Tier II) 
 - [Getting Started](#-getting-started)
 - [Data Layout](#-data-layout)
 - [Monthly Workflow](#-monthly-workflow)
+- [Validation and Recovery](#-validation-and-recovery)
 - [Licence](#️-licence)
 
 ## 🧰 Pipeline Overview
@@ -156,6 +157,36 @@ Research-ready data are available at: **`products/current/<product>/<table>.parq
 | `Open Yearly (England & Wales; LSOA21)` | `observations.parquet` |
 
 Each table is exported as a Zstandard-compressed Parquet file. dbt's internal export views read the release files directly, so switching `current` leaves those paths intact.
+
+## 🧪 Validation and Recovery
+
+### Errors vs. Warnings
+
+Data quality tests cover required/non-nullable fields, accepted values, numeric value limits, data delivery and Parquet export integrity, aggregate grains, and open data product suppression rules.
+
+If an error-level test fails, the dbt command and script fail too. If a warning-level test fails, dbt will flag the issue but let the run continue otherwise. Don't forget to review any warnings before publishing/sharing a release!
+
+A failed test doesn't roll back every model already built.
+
+To investigate a failure, start with the console output, `dbt/logs/dbt.log`, and the compiled SQL under `dbt/target/compiled/`.
+
+### Rerunning Data Deliveries
+
+Something went wrong? Fix the data delivery or transformation, then rerun [build-deliveries.sh](scripts/build-deliveries.sh) using the same hash salt. The script replaces only the rows from the specified delivery in the bronze and silver database layers while keeping the rows from all other deliveries intact. If the data delivery rerun finishes successfully this time, rerun [build-products.sh](scripts/build-products.sh) to rebuild and reexport the data products.
+
+For a complete, clean rebuild, load all data deliveries sequentially into a new database.
+
+### Restoring a Published Data Product Release
+
+If building the gold layer or exporting a data product fails, the published data product release remains unchanged; in the latter case, the failed release directory is left available for inspection. Take a look, fix the issue, then rerun [build-products.sh](scripts/build-products.sh). Internal gold layer and data product export views in the database may already have changed, though: `current` identifies the published Parquet snapshot, not a transactional snapshot of the database.
+
+If you need to return to an older publication, check that the chosen data product release is complete and point `current` back to it:
+
+```bash
+ln -sfn 'releases/<release-name>' "$AIRDNA_DATA_ROOT/products/current"
+```
+
+This selects the published Parquet files, while database tables and internal gold layer and data product export views keep their existing state.
 
 ## 🗒️ Licence
 
