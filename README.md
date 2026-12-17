@@ -175,6 +175,8 @@ To investigate a failure, start with the console output, `dbt/logs/dbt.log`, and
 
 Something went wrong? Fix the data delivery or transformation, then rerun [build-deliveries.sh](scripts/build-deliveries.sh) using the same hash salt. The script replaces only the rows from the specified delivery in the bronze and silver database layers while keeping the rows from all other deliveries intact. If the data delivery rerun finishes successfully this time, rerun [build-products.sh](scripts/build-products.sh) to rebuild and reexport the data products.
 
+Each data delivery build creates a marker under `.<database filename>.ingestion-incomplete/` beside the database, and the marker is cleared if the build finishes successfully. A failed or interrupted data delivery build does not clear its marker, and data product builds won't run so long as any markers are present. This guard only applies to the two scripts: direct dbt commands bypass it.
+
 For a complete, clean rebuild, load all data deliveries sequentially into a new database.
 
 ### Restoring a Published Data Product Release
